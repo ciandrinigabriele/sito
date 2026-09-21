@@ -1,5 +1,5 @@
 import { buildWorkbookPdf } from './lib/workbook-pdf.js'
-import { desireQuestions, ecologyQuestions, goalQuestions, solidityQuestions, valueColors } from '../src/valuesGoalData.js'
+import { desireQuestions, ecologyQuestions, goalQuestions, valueColors } from '../src/valuesGoalData.js'
 
 const OWNER_EMAIL = 'ciandrini.gabriele@gmail.com'
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
@@ -38,32 +38,27 @@ export default async function handler(req, res) {
     const requestedOrder = Array.isArray(body.order) ? body.order.map(Number).filter((index) => filledIndices.includes(index)) : []
     const order = [...new Set([...requestedOrder, ...filledIndices])]
     const desire = normalizeMap(body.desire, desireQuestions); const ecology = normalizeMap(body.ecology, ecologyQuestions); const goal = normalizeMap(body.goal, goalQuestions)
-    const conditions = { must: clean(body.conditions?.must), negotiable: clean(body.conditions?.negotiable), refuse: clean(body.conditions?.refuse), verify: clean(body.conditions?.verify) }
     const compatibility = Object.fromEntries(values.map((_, index) => [index, { status: clean(body.compatibility?.[index]?.status, 100), note: clean(body.compatibility?.[index]?.note) }]))
-    const solidity = Object.fromEntries(solidityQuestions.map(([field]) => [field, clampScore(body.solidity?.[field])]))
-    const improve = Object.fromEntries(solidityQuestions.map(([field]) => [field, clean(body.improve?.[field])]))
     const orderedValues = order.map((index) => values[index]).filter((value) => value?.source)
     const sections = [
       { number: '01', label: 'Radici', title: 'Dai punti di partenza ai valori-fine', color: hexRgb('#cbff45'), answers: orderedValues.map((value, index) => answer(`${index + 1}. Valore iniziale → valore-fine`, chain(value))) },
       { number: '02', label: 'Gerarchia', title: 'Ciò che vuoi proteggere', color: hexRgb('#ffb24a'), answers: orderedValues.map((value, index) => answer(`${index + 1}. ${value.final || value.source || 'Valore aperto'}`, `Importanza ${value.importance}/10`)) },
       { number: '03', label: 'Desiderio', title: 'La vita professionale desiderata', color: hexRgb('#ff735c'), answers: desireQuestions.map(([field, question]) => answer(question, desire[field])) },
       { number: '04', label: 'Bussola', title: 'Confronto tra progetto e valori', color: hexRgb('#55d9d1'), answers: orderedValues.map((value) => { const originalIndex = values.indexOf(value); const result = compatibility[originalIndex]; return answer(value.final || value.source || 'Valore', `${result.status || 'Da verificare'}${result.note ? ` · ${result.note}` : ''}`) }) },
-      { number: '05', label: 'Condizioni', title: 'La bussola professionale', color: hexRgb('#b6a7ff'), answers: [answer('Deve esserci', conditions.must), answer('Può essere negoziato', conditions.negotiable), answer('Non sono disposto ad accettarlo', conditions.refuse), answer('Devo ancora verificarlo', conditions.verify)] },
-      { number: '06', label: 'Ecologia', title: 'Conseguenze e sostenibilità', color: hexRgb('#cbff45'), answers: ecologyQuestions.map(([field, question]) => answer(question, ecology[field])) },
-      { number: '07', label: 'Obiettivo', title: 'L’obiettivo ben formato', color: hexRgb('#ff735c'), answers: goalQuestions.map(([field, question]) => answer(question, goal[field])) },
-      { number: '08', label: 'Solidità', title: 'Quanto regge l’obiettivo', color: hexRgb('#ffb24a'), answers: solidityQuestions.flatMap(([field, question]) => [answer(question, solidity[field] === '' ? '' : `${solidity[field]}/10`), ...(Number(solidity[field]) < 8 && improve[field] ? [answer('Che cosa serve per arrivare almeno a 8?', improve[field])] : [])]) },
+      { number: '05', label: 'Ecologia', title: 'Conseguenze e coerenza', color: hexRgb('#cbff45'), answers: ecologyQuestions.map(([field, question]) => answer(question, ecology[field])) },
+      { number: '06', label: 'Obiettivo', title: 'L’obiettivo ben formulato', color: hexRgb('#ff735c'), answers: goalQuestions.map(([field, question]) => answer(question, goal[field])) },
     ]
     const wheel = orderedValues.map((value) => ({ label: value.final || value.source || 'Valore', value: value.importance, color: hexRgb(value.color) }))
     const url = process.env.SUPABASE_URL; const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY; const resendKey = process.env.RESEND_API_KEY; const from = process.env.WORKBOOK_FROM_EMAIL
     if (!url || !key || !resendKey || !from) return res.status(503).json({ ok: false })
     const submittedAt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeZone: 'Europe/Rome' }).format(new Date())
     const pdf = buildWorkbookPdf({ name, email, submittedAt, sections, wheel, title: ['La tua bussola', 'professionale'], subtitle: 'Valori, condizioni e obiettivo ben formato', nextUrl: 'gabrieleciandrini.com/proposta-percorso/' }).toString('base64')
-    const stored = { values, order, desire, compatibility, conditions, ecology, goal, solidity, improve, workbookType: 'bussola-valori-obiettivo' }
+    const stored = { values, order, desire, compatibility, ecology, goal, workbookType: 'bussola-valori-obiettivo' }
     await supabase({ url, key, path: 'workbook_responses?on_conflict=id', body: { id: submissionId, name, email, answers: stored, privacy_accepted_at: new Date().toISOString(), landing_path: '/bussola-valori-obiettivo/', user_agent: clean(req.headers['user-agent'], 500) }, prefer: 'resolution=ignore-duplicates,return=minimal' })
     const valuesHtml = orderedValues.map((value, index) => `<p style="margin:6px 0;font:400 14px Arial"><strong>${index + 1}. ${escapeHtml(value.final || value.source || 'Valore aperto')}</strong> — importanza ${value.importance}/10</p>`).join('')
     await Promise.all([
       resend({ apiKey: resendKey, from, to: email, subject: 'La tua bussola dei valori e il tuo obiettivo', html: shell({ eyebrow: 'LA TUA BUSSOLA PROFESSIONALE', title: `${escapeHtml(name.split(' ')[0])}, il tuo riepilogo è pronto.`, intro: 'In allegato trovi le radici dei tuoi valori, la gerarchia, il confronto con il lavoro desiderato, le condizioni e il primo passo. Non è una diagnosi: è una mappa da rileggere con Gabriele.' }), attachment: pdf, key: `values-goal-${submissionId}-participant` }),
-      resend({ apiKey: resendKey, from, to: process.env.WORKBOOK_OWNER_EMAIL || OWNER_EMAIL, subject: `Bussola valori e obiettivo - ${name}`, html: shell({ eyebrow: 'FASE IMMAGINA', title: `${escapeHtml(name)} ha inviato la bussola.`, intro: `E-mail: <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`, content: `<h2 style="font:700 22px Arial">Gerarchia</h2>${valuesHtml}<h2 style="font:700 22px Arial">Obiettivo</h2><p style="font:400 14px/1.6 Arial">${escapeHtml(goal.positiveGoal || desire.desire || 'Non compilato')}</p><h2 style="font:700 22px Arial">Primo passo</h2><p style="font:400 14px/1.6 Arial">${escapeHtml(goal.firstStep || 'Non compilato')} · ${escapeHtml(goal.firstStepDate || 'data aperta')}</p>` }), attachment: pdf, key: `values-goal-${submissionId}-owner` }),
+      resend({ apiKey: resendKey, from, to: process.env.WORKBOOK_OWNER_EMAIL || OWNER_EMAIL, subject: `Bussola valori e obiettivo - ${name}`, html: shell({ eyebrow: 'FASE IMMAGINA', title: `${escapeHtml(name)} ha inviato la bussola.`, intro: `E-mail: <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a>`, content: `<h2 style="font:700 22px Arial">Gerarchia</h2>${valuesHtml}<h2 style="font:700 22px Arial">Obiettivo</h2><p style="font:400 14px/1.6 Arial">${escapeHtml(goal.positiveGoal || desire.desire || 'Non compilato')}</p><h2 style="font:700 22px Arial">Risorse e primo passo</h2><p style="font:400 14px/1.6 Arial">${escapeHtml(goal.firstStep || 'Non compilato')}</p>` }), attachment: pdf, key: `values-goal-${submissionId}-owner` }),
     ])
     await supabase({ url, key, path: `workbook_responses?id=eq.${submissionId}`, method: 'PATCH', body: { delivered_at: new Date().toISOString() }, prefer: 'return=minimal' })
     return res.status(200).json({ ok: true })
