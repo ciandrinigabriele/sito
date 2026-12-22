@@ -6,8 +6,8 @@ const AMAZON_URL = 'https://amzn.eu/d/0ec3bLMb'
 const links = [
   {
     eyebrow: 'Inizia da qui',
-    title: 'Workbook gratuito',
-    text: 'Fai chiarezza sulla tua situazione lavorativa e scopri da dove partire.',
+    title: 'Guida gratuita',
+    text: 'Fai chiarezza sul tuo punto di partenza e preparati alla sessione gratuita.',
     href: '/cambia-direzione/?utm_source=instagram&utm_medium=social&utm_campaign=profilo',
     image: '/media/gabriele-landing-editorial-v1.webp',
     className: 'socialHubCardPrimary',
@@ -36,7 +36,7 @@ const links = [
 export function SocialHubPage() {
   React.useEffect(() => {
     document.title = 'Inizia qui | Gabriele Ciandrini'
-    const description = 'Workbook gratuito, storia e libro di Gabriele Ciandrini, coach per il cambiamento professionale.'
+    const description = 'Guida gratuita, sessione di orientamento, storia e libro di Gabriele Ciandrini, coach per il cambiamento professionale.'
     let meta = document.querySelector('meta[name="description"]')
     if (!meta) {
       meta = document.createElement('meta')
@@ -75,7 +75,7 @@ export function SocialHubPage() {
       <section className="socialHubLinks" aria-label="Risorse principali">
         {links.map(({ eyebrow, title, text, href, image, className, icon: Icon }) => (
           <a className={`socialHubCard ${className}`} href={href} key={title}>
-            <img src={image} alt="" width="560" height="420" loading={title === 'Workbook gratuito' ? 'eager' : 'lazy'} />
+            <img src={image} alt="" width="560" height="420" loading={title === 'Guida gratuita' ? 'eager' : 'lazy'} />
             <span className="socialHubCardShade" />
             <span className="socialHubCardContent">
               <span className="socialHubCardIcon"><Icon size={20} /></span>

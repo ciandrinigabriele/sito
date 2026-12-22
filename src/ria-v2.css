@@ -1,0 +1,20 @@
+.riaDashboard .agisciAgendaPanel { margin-block: 1rem; }
+.riaDashboard progress { width: 100%; accent-color: #315e46; }
+.riaMapGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1rem; }
+.riaMapGrid > section { min-width: 0; border: 1px solid #c9d3c7; border-radius: .8rem; padding: .8rem; }
+.riaMapGrid h3 { margin-top: 0; }
+.riaMapGrid ol { padding-left: 1.15rem; }
+.riaMapGrid li { margin-bottom: .45rem; overflow-wrap: anywhere; }
+.riaMapGrid li a, .riaMapPhase { display: block; color: #080e0b; font-weight: 750; }
+.riaMapGrid li a { padding-block: .2rem; text-decoration: underline; text-underline-offset: .15em; }
+.riaMapGrid span { color: #184930; font-size: .85rem; }
+.riaMapPhase { margin-top: .55rem; }
+.riaOption { display: flex; align-items: center; gap: .55em; min-height: 44px; margin-block: .25rem; font-weight: 750; color: #080e0b; }
+.riaOption input { flex: 0 0 auto; width: auto; }
+.riaMedia { display: grid; justify-items: start; gap: .6rem; margin-block: .65rem 1rem; }
+.riaMedia :is(audio, video) { width: min(100%, 48rem); }
+.caDetailSection dd { margin-inline-start: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+.caDetailSection dt { margin-top: .4rem; font-weight: 750; color: #000; }
+@media (max-width: 720px) { .riaMapGrid { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { html:has(.clientArea) { scroll-behavior: auto; } }
+@media print { .riaMedia { display: none; } }

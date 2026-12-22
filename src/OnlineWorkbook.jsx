@@ -1,14 +1,14 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowLeft, ArrowRight, Check, CheckCircle2, ChevronRight, Clock3, FileHeart,
-  Lightbulb, LockKeyhole, Mail, RotateCcw, Save, Send, ShieldCheck, Sparkles,
+  Lightbulb, LockKeyhole, Mail, Play, RotateCcw, Save, Send, ShieldCheck, Sparkles,
 } from 'lucide-react'
 import { LandingBrand, PRIVACY_URL, THANK_YOU_URL, useLandingMeta } from './LandingPage'
 import { ratingQuestionIds, requiredQuestionIds, workbookQuestions, workbookSections } from './workbookQuestions'
 import './workbook.css'
 
 const STORAGE_KEY = 'ria-workbook-state-v1'
-const QUESTION_SET_VERSION = 2
+const QUESTION_SET_VERSION = 3
 const TOTAL_STEPS = workbookSections.length + 2
 
 const emptyState = () => ({
@@ -65,7 +65,7 @@ function ProgressRail({ currentStep }) {
           const className = currentStep === step ? 'isActive' : currentStep > step ? 'isDone' : ''
           return <li className={className} key={section.id}><span>{currentStep > step ? <Check size={13} /> : section.number}</span><div><small>{section.label}</small><strong>{section.title}</strong></div></li>
         })}
-        <li className={currentStep === TOTAL_STEPS - 1 ? 'isActive' : ''}><span>{String(workbookSections.length + 1).padStart(2, '0')}</span><div><small>RILETTURA</small><strong>La tua fotografia</strong></div></li>
+        <li className={currentStep === TOTAL_STEPS - 1 ? 'isActive' : ''}><span>{String(workbookSections.length + 1).padStart(2, '0')}</span><div><small>RILETTURA</small><strong>La tua preparazione</strong></div></li>
       </ol>
       <p><Save size={14} /> Le risposte restano salvate solo su questo dispositivo finché non le invii.</p>
     </aside>
@@ -75,13 +75,33 @@ function ProgressRail({ currentStep }) {
 function IntroStep({ state, update, onContinue, errors }) {
   return (
     <section className="workbookIntro workbookStepPanel">
-      <p className="workbookKicker"><span>PRIMA DI INIZIARE</span> 20–25 minuti tutti per te</p>
-      <h1>Non cercare la risposta giusta.<br /><em>Cerca quella vera.</em></h1>
-      <p className="workbookLead">Questo percorso non ti assegna un’etichetta e non decide al posto tuo. Ti accompagna in 20 domande aperte e 14 valutazioni rapide per rendere visibile la situazione professionale che stai vivendo oggi e ciò che desideri costruire.</p>
+      <p className="workbookKicker"><span>PRIMA DI CAMBIARE DIREZIONE</span> 10 minuti per te</p>
+      <h1>Fai chiarezza sul tuo<br /><em>punto di partenza.</em></h1>
+      <p className="workbookLead">Questa guida ti aiuta a mettere ordine nella situazione che stai vivendo e ad arrivare preparato alla sessione gratuita di orientamento professionale. Non devi avere già tutte le risposte: servono parole sincere, non risposte perfette.</p>
+      <section className="workbookIntroVideo" aria-labelledby="workbook-video-title">
+        <div className="workbookIntroVideoFrame">
+          <span><Play size={13} fill="currentColor" /> Prima di iniziare</span>
+          <video
+            src="/media/video-indicazioni-guida.mp4"
+            poster="/media/video-indicazioni-guida-poster.jpg"
+            controls
+            playsInline
+            preload="metadata"
+          >
+            Il tuo browser non supporta la riproduzione video.
+          </video>
+        </div>
+        <div className="workbookIntroVideoCopy">
+          <small>LE INDICAZIONI DI GABRIELE</small>
+          <h2 id="workbook-video-title">Guarda questo video prima di compilare.</h2>
+          <p>Ti spiego perché queste sei domande sono importanti e come rispondere per arrivare alla sessione con un punto di partenza chiaro.</p>
+          <strong>Non esistono risposte giuste o sbagliate: scrivi quello che senti, con sincerità.</strong>
+        </div>
+      </section>
       <div className="workbookPromiseGrid">
-        <article><Clock3 /><strong>Procedi con calma</strong><span>{workbookSections.length} sezioni, una alla volta.</span></article>
-        <article><FileHeart /><strong>Ricevi la tua copia</strong><span>Al termine avrai il riepilogo personale via e-mail.</span></article>
-        <article><ShieldCheck /><strong>Nessuna newsletter</strong><span>I dati servono solo per questo workbook.</span></article>
+        <article><Clock3 /><strong>Breve e mirata</strong><span>6 domande essenziali, una sezione alla volta.</span></article>
+        <article><FileHeart /><strong>Arrivi preparato</strong><span>Tu e Gabriele avrete lo stesso punto di partenza.</span></article>
+        <article><ShieldCheck /><strong>Nessuna newsletter</strong><span>I dati servono solo per la guida e per l’eventuale sessione.</span></article>
       </div>
       <div className="workbookIdentityCard">
         <div className="workbookIdentityHead"><span><LockKeyhole /></span><div><small>IL TUO SPAZIO PERSONALE</small><h2>Dove vuoi ricevere le risposte?</h2></div></div>
@@ -93,7 +113,7 @@ function IntroStep({ state, update, onContinue, errors }) {
         <label className="workbookPrivacy"><input checked={state.privacyAccepted} onChange={(event) => update('privacyAccepted', event.target.checked)} type="checkbox" /><span>Ho letto la <a href={PRIVACY_URL} target="_blank" rel="noreferrer">Privacy Policy</a> e chiedo di ricevere via e-mail il riepilogo delle mie risposte. Non inserirò dati sanitari o particolarmente delicati.</span></label>
         {errors.privacy && <small className="workbookError workbookPrivacyError">{errors.privacy}</small>}
       </div>
-      <button className="workbookPrimary" type="button" onClick={onContinue}>Inizia la fotografia <ArrowRight /></button>
+      <button className="workbookPrimary" type="button" onClick={onContinue}>Prepara la tua sessione <ArrowRight /></button>
       <p className="workbookMicrocopy"><LockKeyhole size={13} /> Puoi interrompere e riprendere da questo dispositivo.</p>
     </section>
   )
@@ -140,6 +160,24 @@ function QuestionStep({ section, answers, updateAnswer, errors }) {
               </fieldset>
             )
           }
+          if (section.kind === 'choice') {
+            return (
+              <fieldset className="workbookQuestion workbookChoiceQuestion" key={id}>
+                <legend>
+                  <span className="workbookQuestionIndex">{section.number}.{index + 1}</span>
+                  <span className="workbookQuestionText">{questionText} {required && <i>necessaria</i>}</span>
+                </legend>
+                <div className="workbookChoiceGrid" role="radiogroup" aria-label={questionText} aria-invalid={Boolean(errors[id])}>
+                  {question.options.map((option) => (
+                    <button type="button" role="radio" aria-checked={answer === option} className={answer === option ? 'isSelected' : ''} onClick={() => updateAnswer(id, option)} key={option}>
+                      <span>{answer === option ? <Check size={16} /> : null}</span>{option}
+                    </button>
+                  ))}
+                </div>
+                {errors[id] && <span className="workbookQuestionMeta"><b>{errors[id]}</b></span>}
+              </fieldset>
+            )
+          }
           return (
             <label className="workbookQuestion" key={id}>
               <span className="workbookQuestionIndex">{section.number}.{index + 1}</span>
@@ -158,9 +196,9 @@ function ReviewStep({ state, onEdit, onSubmit, sending, error }) {
   const completed = workbookQuestions.filter(({ id }) => (state.answers[id] || '').trim()).length
   return (
     <section className="workbookReview workbookStepPanel">
-      <p className="workbookKicker"><span>LA TUA FOTOGRAFIA</span> {completed} risposte su {workbookQuestions.length}</p>
-      <h1>{firstName(state.name)}, fermati un momento.<br /><em>Guarda ciò che hai reso visibile.</em></h1>
-      <p className="workbookLead">Puoi rileggere o correggere ogni sezione. Quando invii, riceverai via e-mail un PDF personale con le tue risposte e anche Gabriele ne riceverà una copia per poterne parlare con te, se lo vorrai.</p>
+      <p className="workbookKicker"><span>LA TUA PREPARAZIONE</span> {completed} risposte su {workbookQuestions.length}</p>
+      <h1>{firstName(state.name)}, il punto di partenza<br /><em>ora è più chiaro.</em></h1>
+      <p className="workbookLead">Rileggi o correggi le risposte. Quando invii, riceverai via e-mail la tua guida personale e anche Gabriele ne riceverà una copia: durante la sessione potrete andare subito al punto.</p>
       <div className="workbookReviewSections">
         {workbookSections.map((section, sectionIndex) => {
           const sectionAnswers = section.questions.map((_, index) => state.answers[`${section.id}-${index + 1}`]).filter((answer) => answer?.trim()).length
@@ -173,8 +211,8 @@ function ReviewStep({ state, onEdit, onSubmit, sending, error }) {
       </div>
       <div className="workbookSendCard">
         <span className="workbookSendIcon"><Mail /></span>
-        <div><small>CONSEGNA PERSONALE</small><h2>Il riepilogo arriverà a {state.email}</h2><p>Nessuna iscrizione automatica e nessun risultato generato da un algoritmo: riceverai soltanto la fotografia delle parole che hai scritto.</p></div>
-        <button className="workbookPrimary" type="button" onClick={onSubmit} disabled={sending}>{sending ? 'Preparazione in corso…' : 'Invia e ricevi il riepilogo'} {sending ? <Sparkles /> : <Send />}</button>
+        <div><small>GUIDA PERSONALE</small><h2>La preparazione arriverà a {state.email}</h2><p>Nessuna iscrizione automatica e nessuna risposta generata da un algoritmo: riceverai le parole con cui hai definito il tuo punto di partenza.</p></div>
+        <button className="workbookPrimary" type="button" onClick={onSubmit} disabled={sending}>{sending ? 'Preparazione in corso…' : 'Invia e ricevi la guida'} {sending ? <Sparkles /> : <Send />}</button>
       </div>
       {error && <p className="workbookSubmitError" role="alert">{error}</p>}
     </section>
@@ -190,8 +228,8 @@ export function OnlineWorkbookPage() {
   const currentStep = Math.min(Math.max(state.currentStep, 0), TOTAL_STEPS - 1)
 
   useLandingMeta({
-    title: 'Workbook online: dove sei adesso? | Gabriele Ciandrini',
-    description: 'Compila il workbook guidato per fotografare la tua situazione professionale attuale e ricevere il riepilogo personale delle tue risposte.',
+    title: 'Prima di cambiare direzione | Gabriele Ciandrini',
+    description: 'Fai chiarezza sul tuo punto di partenza e preparati alla sessione gratuita di orientamento professionale.',
     robots: 'noindex, follow',
   })
 
@@ -219,7 +257,7 @@ export function OnlineWorkbookPage() {
         const id = `${section.id}-${index + 1}`
         const answer = (state.answers[id] || '').trim()
         if (requiredQuestionIds.has(id) && (ratingQuestionIds.has(id) ? !/^(?:10|[0-9])$/.test(answer) : answer.length < 2)) {
-          nextErrors[id] = ratingQuestionIds.has(id) ? 'Scegli un voto da 0 a 10.' : 'Questa risposta serve per completare la fotografia.'
+          nextErrors[id] = ratingQuestionIds.has(id) ? 'Scegli un voto da 0 a 10.' : 'Questa risposta serve per preparare la sessione.'
         }
       })
     }
@@ -240,7 +278,7 @@ export function OnlineWorkbookPage() {
       const firstMissing = workbookQuestions.find((item) => item.id === missing[0])
       const sectionIndex = workbookSections.findIndex((section) => section.id === firstMissing.sectionId)
       goTo(sectionIndex + 1)
-      setErrors(Object.fromEntries(missing.map((id) => [id, ratingQuestionIds.has(id) ? 'Scegli un voto da 0 a 10.' : 'Questa risposta serve per completare la fotografia.'])))
+      setErrors(Object.fromEntries(missing.map((id) => [id, ratingQuestionIds.has(id) ? 'Scegli un voto da 0 a 10.' : 'Questa risposta serve per preparare la sessione.'])))
       return
     }
 
@@ -291,7 +329,7 @@ export function OnlineWorkbookPage() {
 
   return (
     <div className="onlineWorkbook" style={{ '--active-color': activeSection?.color || '#cbff45' }}>
-      <header className="workbookHeader"><LandingBrand inverse /><div><button type="button" onClick={reset}><RotateCcw /> Ricomincia</button><a href="/cambia-direzione/">Esci dal workbook</a></div></header>
+      <header className="workbookHeader"><LandingBrand inverse /><div><button type="button" onClick={reset}><RotateCcw /> Ricomincia</button><a href="/cambia-direzione/">Esci dalla guida</a></div></header>
       <div className="workbookProgressMobile" aria-hidden="true"><span style={{ width: `${(currentStep / (TOTAL_STEPS - 1)) * 100}%` }} /><small>{currentStep === 0 ? 'INIZIO' : currentStep <= workbookSections.length ? `${workbookSections[currentStep - 1].number} / ${workbookSections[currentStep - 1].label}` : 'RILETTURA'}</small></div>
       <div className="workbookShell">
         <ProgressRail currentStep={currentStep} />
@@ -303,7 +341,7 @@ export function OnlineWorkbookPage() {
             {currentStep > 0 && currentStep < TOTAL_STEPS - 1 && (
               <nav className="workbookNavigation" aria-label="Navigazione tra le sezioni">
                 <button type="button" onClick={() => goTo(currentStep - 1)}><ArrowLeft /> Indietro</button>
-                <div><span><CheckCircle2 /> Salvataggio automatico</span><button className="workbookPrimary" type="button" onClick={continueStep}>{currentStep === workbookSections.length ? 'Rileggi la tua fotografia' : 'Continua'} <ArrowRight /></button></div>
+                <div><span><CheckCircle2 /> Salvataggio automatico</span><button className="workbookPrimary" type="button" onClick={continueStep}>{currentStep === workbookSections.length ? 'Rileggi la preparazione' : 'Continua'} <ArrowRight /></button></div>
               </nav>
             )}
             {currentStep === TOTAL_STEPS - 1 && <nav className="workbookNavigation"><button type="button" onClick={() => goTo(workbookSections.length)}><ArrowLeft /> Torna alle domande</button></nav>}

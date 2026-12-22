@@ -6,7 +6,7 @@ const dist = path.join(root, 'dist')
 const inventory = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'wordpress-inventory.json'), 'utf8'))
 const content = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'wordpress-content.json'), 'utf8'))
 const vercelConfig = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'))
-const expectedRoutes = new Set(['/', '/articoli/', '/libro-respira-immagina-agisci/', '/about-2/', '/privacy-policy/', '/cookie-policy/', '/cambia-direzione/', '/inizia/', ...inventory.routes.map((item) => item.route)])
+const expectedRoutes = new Set(['/', '/articoli/', '/libro-respira-immagina-agisci/', '/about-2/', '/privacy-policy/', '/cookie-policy/', '/cambia-direzione/', '/bussola-dei-valori/', '/inizia/', ...inventory.routes.map((item) => item.route)])
 const failures = []
 const isProduction = process.env.VERCEL_ENV === 'production'
 
@@ -47,13 +47,13 @@ for (const rawRoute of expectedRoutes) {
   }
 }
 
-const privateRoutes = ['/workbook-stato-attuale/', '/workbook-paure-limiti-vincoli/', '/bussola-valori-obiettivo/', '/grazie-per-il-workbook/', '/proposta-percorso/']
+const privateRoutes = ['/workbook-stato-attuale/', '/workbook-paure-limiti-vincoli/', '/bussola-valori-obiettivo/', '/grazie-per-il-workbook/', '/proposta-percorso/', '/area-clienti/', '/area-clienti/accesso/', '/area-clienti/invito/', '/area-clienti/password-dimenticata/', '/area-clienti/nuova-password/', '/area-clienti/conferma/', '/area-clienti/respira/', '/area-clienti/respira/performance/', '/area-clienti/respira/pratica/', '/area-clienti/immagina/', '/area-clienti/agisci/', '/area-clienti/materiali/', '/area-clienti/gestione/', '/area-clienti/bussola/']
 for (const privateRoute of privateRoutes) {
   if (!fs.existsSync(fileFor(privateRoute))) {
     failures.push(`${privateRoute}: file HTML mancante`)
   } else {
     const privateHtml = fs.readFileSync(fileFor(privateRoute), 'utf8')
-    if (!/<meta name="robots" content="noindex, follow"/i.test(privateHtml)) failures.push(`${privateRoute}: noindex mancante`)
+    if (!/<meta name="robots" content="noindex,/i.test(privateHtml)) failures.push(`${privateRoute}: noindex mancante`)
     if (!privateHtml.includes(`<link rel="canonical" href="https://gabrieleciandrini.com${privateRoute}"`)) failures.push(`${privateRoute}: canonical mancante`)
   }
   if (sitemap.includes(`<loc>https://gabrieleciandrini.com${privateRoute}</loc>`)) failures.push(`${privateRoute}: non deve comparire nella sitemap`)

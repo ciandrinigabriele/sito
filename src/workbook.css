@@ -34,6 +34,15 @@
 .workbookIntro h1,.workbookReview h1 { max-width:930px; margin:0; font-family:'Manrope'; font-size:clamp(51px,6.3vw,91px); line-height:.94; letter-spacing:clamp(-5px,-.4vw,-3px); }
 .workbookIntro h1 em,.workbookReview h1 em { color:#6455cf; font-style:normal; }
 .workbookLead { max-width:790px; margin:28px 0 35px; color:#5c6662; font-size:clamp(15px,1.5vw,18px); line-height:1.65; }
+.workbookIntroVideo { margin:0 0 34px; padding:clamp(18px,3vw,30px); border-radius:28px; display:grid; grid-template-columns:minmax(230px,340px) 1fr; gap:clamp(26px,5vw,60px); align-items:center; overflow:hidden; background:var(--wb-ink); color:white; box-shadow:0 30px 75px rgba(13,21,19,.14); }
+.workbookIntroVideoFrame { position:relative; width:100%; max-width:340px; justify-self:center; padding:8px; border:1px solid #34413c; border-radius:24px; background:#070c0a; }
+.workbookIntroVideoFrame > span { position:absolute; z-index:2; top:20px; left:20px; padding:8px 10px; border-radius:999px; display:flex; align-items:center; gap:7px; background:var(--wb-lime); color:var(--wb-ink); font-size:8px; font-weight:900; letter-spacing:.8px; text-transform:uppercase; }
+.workbookIntroVideoFrame video { display:block; width:100%; aspect-ratio:9/16; max-height:620px; border-radius:17px; object-fit:contain; background:#080c0b; }
+.workbookIntroVideoCopy { max-width:500px; }
+.workbookIntroVideoCopy small { color:var(--wb-lime); font-size:8px; font-weight:900; letter-spacing:1.3px; }
+.workbookIntroVideoCopy h2 { margin:13px 0 16px; font-family:'Manrope'; font-size:clamp(28px,3.4vw,47px); line-height:1.02; letter-spacing:-2px; }
+.workbookIntroVideoCopy p { margin:0; color:#c4ceca; font-size:clamp(13px,1.35vw,16px); line-height:1.65; }
+.workbookIntroVideoCopy strong { display:block; margin-top:22px; padding-top:20px; border-top:1px solid #34413c; color:white; font-size:12px; line-height:1.55; }
 .workbookPromiseGrid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; margin-bottom:34px; }
 .workbookPromiseGrid article { min-height:135px; padding:22px; display:grid; align-content:start; gap:8px; border:1px solid #dcd8ce; border-radius:18px; background:rgba(255,255,255,.48); }
 .workbookPromiseGrid svg { width:20px; color:#6455cf; }
@@ -94,6 +103,15 @@
 .workbookRatingLabels { grid-column:1/-1; margin-top:11px; display:grid; grid-template-columns:1fr auto 1fr; gap:8px; align-items:center; color:#7c8580; font-size:8px; line-height:1.35; }
 .workbookRatingLabels strong { padding:7px 11px; border-radius:999px; background:color-mix(in srgb,var(--section-color) 24%,white); color:var(--wb-ink); font-family:'Manrope'; font-size:10px; white-space:nowrap; }
 .workbookRatingLabels span:last-child { text-align:right; }
+.workbookChoiceQuestion { min-inline-size:0; margin:0; }
+.workbookChoiceQuestion legend { width:100%; padding:0; display:grid; grid-template-columns:45px 1fr; gap:16px; align-items:center; }
+.workbookChoiceGrid { grid-column:1/-1; margin-top:24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.workbookChoiceGrid button { min-height:62px; padding:13px 15px; border:1px solid #d4d0c5; border-radius:15px; display:flex; gap:11px; align-items:center; background:#f9f8f4; color:var(--wb-ink); text-align:left; font:700 12px/1.35 'Manrope',sans-serif; cursor:pointer; transition:transform .18s,border-color .18s,background .18s,box-shadow .18s; }
+.workbookChoiceGrid button:hover { transform:translateY(-2px); border-color:var(--section-color); background:white; }
+.workbookChoiceGrid button > span { width:25px; height:25px; flex:0 0 25px; display:grid; place-items:center; border:1px solid #cbc6ba; border-radius:50%; background:white; color:var(--wb-ink); }
+.workbookChoiceGrid button.isSelected { transform:translateY(-2px); border-color:var(--wb-ink); background:color-mix(in srgb,var(--section-color) 17%,white); box-shadow:0 12px 28px color-mix(in srgb,var(--section-color) 24%,transparent); }
+.workbookChoiceGrid button.isSelected > span { border-color:var(--wb-ink); background:var(--wb-ink); color:var(--section-color); }
+.workbookChoiceGrid[aria-invalid='true'] { padding:5px; border:1px solid #ed765e; border-radius:18px; }
 .workbookNavigation { width:min(990px,calc(100% - 80px)); margin:0 auto; padding:26px 0 58px; border-top:1px solid #d9d5ca; display:flex; align-items:center; justify-content:space-between; }
 .workbookNavigation > button { min-height:46px; padding:0; border:0; display:flex; align-items:center; gap:8px; background:none; color:#65706b; font-size:10px; font-weight:800; cursor:pointer; }
 .workbookNavigation > div { display:flex; align-items:center; gap:18px; }
@@ -143,6 +161,11 @@
   .workbookStepPanel { width:calc(100% - 32px); padding:48px 0 43px; }
   .workbookIntro h1,.workbookReview h1 { font-size:47px; letter-spacing:-3.5px; }
   .workbookLead { margin-top:21px; font-size:14px; }
+  .workbookIntroVideo { padding:15px; grid-template-columns:1fr; gap:23px; border-radius:22px; }
+  .workbookIntroVideoFrame { width:min(100%,330px); }
+  .workbookIntroVideoFrame video { max-height:none; }
+  .workbookIntroVideoCopy { padding:0 5px 7px; }
+  .workbookIntroVideoCopy h2 { font-size:30px; letter-spacing:-1.4px; }
   .workbookPromiseGrid { grid-template-columns:1fr; gap:9px; }
   .workbookPromiseGrid article { min-height:0; grid-template-columns:30px 1fr; column-gap:10px; padding:16px; }
   .workbookPromiseGrid svg { grid-row:1/3; }
@@ -172,6 +195,9 @@
   .workbookQuestionMeta { line-height:1.35; }
   .workbookQuestionMeta > :first-child { max-width:75%; }
   .workbookRatingQuestion legend { grid-template-columns:35px 1fr; gap:12px; }
+  .workbookChoiceQuestion legend { grid-template-columns:35px 1fr; gap:12px; }
+  .workbookChoiceGrid { grid-template-columns:1fr; gap:8px; }
+  .workbookChoiceGrid button { min-height:56px; }
   .workbookRatingScale { gap:3px; overflow:visible; }
   .workbookRatingScale button { min-width:0; min-height:42px; border-radius:8px; font-size:10px; }
   .workbookRatingLabels { grid-template-columns:1fr auto 1fr; font-size:7px; }

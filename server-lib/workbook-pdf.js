@@ -64,9 +64,9 @@ const header = (commands, section = '') => {
   if (section) commands.push(text(section.toUpperCase(), MARGIN, PAGE_HEIGHT - 84, 8, 'F2', palette.muted))
 }
 
-const footer = (commands, pageNumber) => {
+const footer = (commands, pageNumber, footerLabel = 'La fotografia del tuo punto di partenza') => {
   commands.push(strokeLine(MARGIN, 42, PAGE_WIDTH - MARGIN, 42, palette.line, 0.7))
-  commands.push(text('La fotografia del tuo punto di partenza', MARGIN, 26, 7, 'F1', palette.muted))
+  commands.push(text(footerLabel, MARGIN, 26, 7, 'F1', palette.muted))
   commands.push(text(String(pageNumber).padStart(2, '0'), PAGE_WIDTH - MARGIN - 12, 26, 7, 'F2', palette.muted))
 }
 
@@ -105,12 +105,12 @@ const createPdf = (pageStreams) => {
   return Buffer.concat(chunks)
 }
 
-export function buildWorkbookPdf({ name, email, submittedAt, sections, wheel = null, title = ['Dove sei', 'adesso?'], subtitle = 'La fotografia del tuo punto di partenza', nextUrl = 'gabrieleciandrini.com/incontro-gratuito/' }) {
+export function buildWorkbookPdf({ name, email, submittedAt, sections, wheel = null, title = ['Dove sei', 'adesso?'], subtitle = 'La fotografia del tuo punto di partenza', nextUrl = 'gabrieleciandrini.com/incontro-gratuito/', eyebrow = 'WORKBOOK PERSONALE', footerLabel = 'La fotografia del tuo punto di partenza', closingTitle = ['Ora puoi', 'vedere meglio.'], closingBody = ['Questa fotografia non e una diagnosi e non assegna etichette.', 'E un punto di partenza da rileggere con calma.'], nextLabel = 'Confronta le tue risposte con Gabriele.' }) {
   const pages = []
   const cover = []
   cover.push(fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, palette.ink))
   cover.push(fillRect(MARGIN, PAGE_HEIGHT - 120, 82, 5, palette.lime))
-  cover.push(text('WORKBOOK PERSONALE', MARGIN, PAGE_HEIGHT - 155, 9, 'F2', palette.lime))
+  cover.push(text(eyebrow, MARGIN, PAGE_HEIGHT - 155, 9, 'F2', palette.lime))
   cover.push(text(title[0], MARGIN, PAGE_HEIGHT - 270, 48, 'F2', palette.white))
   cover.push(text(title[1], MARGIN, PAGE_HEIGHT - 325, 48, 'F2', palette.white))
   cover.push(text(subtitle, MARGIN, PAGE_HEIGHT - 365, 16, 'F1', [0.75, 0.8, 0.78]))
@@ -135,7 +135,7 @@ export function buildWorkbookPdf({ name, email, submittedAt, sections, wheel = n
       const blockHeight = 27 + questionLines.length * 13 + Math.max(2, answerLines.length) * 13 + 24
 
       if (y - blockHeight < 65) {
-        footer(commands, pageNumber)
+        footer(commands, pageNumber, footerLabel)
         pages.push(commands.join(''))
         pageNumber += 1
         commands = []
@@ -158,7 +158,7 @@ export function buildWorkbookPdf({ name, email, submittedAt, sections, wheel = n
       y -= blockHeight + 12
     }
 
-    footer(commands, pageNumber)
+    footer(commands, pageNumber, footerLabel)
     pages.push(commands.join(''))
     pageNumber += 1
   }
@@ -180,7 +180,7 @@ export function buildWorkbookPdf({ name, email, submittedAt, sections, wheel = n
       commands.push(fillRect(column, y - 8, 16, 16, item.color || palette.lime))
       commands.push(text(`${item.label}: ${item.value === '' ? '-' : `${item.value}/10`}`, column + 23, y - 4, 8.5, 'F1', palette.ink))
     })
-    footer(commands, pageNumber)
+    footer(commands, pageNumber, footerLabel)
     pages.push(commands.join(''))
     pageNumber += 1
   }
@@ -189,13 +189,13 @@ export function buildWorkbookPdf({ name, email, submittedAt, sections, wheel = n
   close.push(fillRect(0, 0, PAGE_WIDTH, PAGE_HEIGHT, palette.ink))
   close.push(fillRect(MARGIN, PAGE_HEIGHT - 118, 82, 5, palette.lime))
   close.push(text('NON SERVE DECIDERE TUTTO OGGI', MARGIN, PAGE_HEIGHT - 155, 9, 'F2', palette.lime))
-  close.push(text('Ora puoi', MARGIN, PAGE_HEIGHT - 250, 42, 'F2', palette.white))
-  close.push(text('vedere meglio.', MARGIN, PAGE_HEIGHT - 300, 42, 'F2', palette.white))
-  close.push(text('Questa fotografia non e una diagnosi e non assegna etichette.', MARGIN, PAGE_HEIGHT - 350, 13, 'F1', [0.74, 0.79, 0.77]))
-  close.push(text('E un punto di partenza da rileggere con calma.', MARGIN, PAGE_HEIGHT - 372, 13, 'F1', [0.74, 0.79, 0.77]))
+  close.push(text(closingTitle[0], MARGIN, PAGE_HEIGHT - 250, 42, 'F2', palette.white))
+  close.push(text(closingTitle[1], MARGIN, PAGE_HEIGHT - 300, 42, 'F2', palette.white))
+  close.push(text(closingBody[0], MARGIN, PAGE_HEIGHT - 350, 13, 'F1', [0.74, 0.79, 0.77]))
+  close.push(text(closingBody[1], MARGIN, PAGE_HEIGHT - 372, 13, 'F1', [0.74, 0.79, 0.77]))
   close.push(fillRect(MARGIN, 168, PAGE_WIDTH - MARGIN * 2, 118, [0.102, 0.135, 0.125]))
   close.push(text('IL PROSSIMO PASSO', MARGIN + 24, 252, 8, 'F2', palette.lime))
-  close.push(text('Confronta le tue risposte con Gabriele.', MARGIN + 24, 220, 17, 'F2', palette.white))
+  close.push(text(nextLabel, MARGIN + 24, 220, 17, 'F2', palette.white))
   close.push(text(nextUrl, MARGIN + 24, 193, 10, 'F1', [0.7, 0.76, 0.73]))
   close.push(text('gabrieleciandrini.com', MARGIN, 75, 9, 'F1', [0.55, 0.62, 0.59]))
   close.push(text('R  /  I  /  A', PAGE_WIDTH - MARGIN - 75, 75, 9, 'F2', palette.lime))

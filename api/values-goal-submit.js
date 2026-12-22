@@ -1,4 +1,4 @@
-import { buildWorkbookPdf } from './lib/workbook-pdf.js'
+import { buildWorkbookPdf } from '../server-lib/workbook-pdf.js'
 import { desireQuestions, ecologyQuestions, goalQuestions, valueColors } from '../src/valuesGoalData.js'
 
 const OWNER_EMAIL = 'ciandrini.gabriele@gmail.com'

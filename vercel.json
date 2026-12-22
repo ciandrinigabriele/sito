@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/area-clienti/immagina/i-tuoi-valori/",
+      "destination": "/area-clienti/immagina/"
+    }
+  ],
   "redirects": [
     {
       "source": "/tag/:path*/",

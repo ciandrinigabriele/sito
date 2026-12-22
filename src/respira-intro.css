@@ -1,0 +1,219 @@
+.respiraIntro { --wishes-ink: #000; color: #000; margin-bottom: clamp(24px, 5vw, 56px); }
+.respiraIntro .imagineWishesForm {
+  border-top: 2px solid #53daba;
+  background: radial-gradient(ellipse at 4% 5%, #e1fbf4, transparent 37rem),
+    radial-gradient(ellipse at 100% 30%, #f0e5ff, transparent 38rem), #f7fafb;
+}
+.respiraIntro .imagineWishesForm :is(h1, h2) { color: #000; font-family: inherit; font-weight: 850; }
+.respiraIntro .imagineWishesForm h2 { margin-top: 12px; font-size: clamp(1.35rem, 3vw, 2rem); }
+.respiraIntro :is(p, li, a) { color: #000; font-weight: 700; }
+.respiraIntro p { max-width: 72ch; margin: 14px 0 0; }
+.respiraIntroPractice {
+  max-width: 74ch;
+  margin: 22px 0 0;
+  padding: clamp(14px, 3vw, 24px);
+  border: 1px solid #8daabd;
+  border-left: 4px solid #00a78d;
+  border-radius: 12px;
+  background: #e8faf6;
+}
+.respiraIntro .respiraIntroPractice h2 { margin: 0; font-size: 1.2rem; }
+.respiraIntroPractice ol { margin: 10px 0 0; padding-left: 25px; }
+.respiraIntroPractice li + li { margin-top: 6px; }
+.respiraIntro .imagineWishesContinue { border-color: #4aa797; background: #aef3e2; color: #000; }
+.respiraIntro .imagineWishesContinue:hover { background: #90e7d0; color: #000; }
+.respiraExercise .imagineWishesHint { max-width: none; color: #000; }
+.respiraPerformance .imagineIntroArt { display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: 3 / 1; }
+.respiraPerformance .imagineWishesForm {
+  border-top: 3px solid #329987;
+  background: radial-gradient(ellipse at 2% 8%, #ddf7f0, transparent 37rem),
+    radial-gradient(ellipse at 99% 26%, #ffedce, transparent 38rem), #f6f9fa;
+}
+.respiraPerformance .imagineWishesForm .imagineWishesHint { max-width: none; }
+.respiraPerformance .respiraPerformanceLead { max-width: 62ch; font-size: clamp(1.02rem, 2vw, 1.25rem); }
+.respiraPerformanceFormula {
+  margin: clamp(20px, 3vw, 34px) 0;
+  padding: clamp(13px, 3vw, 30px);
+  border: 1px solid #80a9ac;
+  border-radius: clamp(12px, 2vw, 22px);
+  background: linear-gradient(120deg, #f8fffe, #fffdfa);
+  box-shadow: 0 10px 28px #16424513;
+}
+.respiraPerformance .respiraPerformanceFormula h2 { margin: 0; }
+.respiraPerformance .respiraPerformanceFormula > p { margin-top: 9px; }
+.respiraPerformance .respiraPerformanceRule {
+  width: fit-content;
+  margin-block: 18px;
+  padding: 8px 12px;
+  border: 1px solid #a4c4bf;
+  border-radius: 8px;
+  background: #eaf5f3;
+  font-size: clamp(.94rem, 1.7vw, 1.17rem);
+  font-weight: 850;
+}
+.respiraPerformancePair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 18px); }
+.respiraPerformanceExample {
+  --performance-accent: #a64c27;
+  --performance-track: #efd9c8;
+  --performance-bg: #fff3e7;
+  padding: clamp(12px, 2.8vw, 24px);
+  border: 1px solid var(--performance-track);
+  border-top: 3px solid var(--performance-accent);
+  border-radius: 12px;
+  background: var(--performance-bg);
+}
+.respiraPerformanceExample[data-tone="supporting"] {
+  --performance-accent: #16816e;
+  --performance-track: #bcded5;
+  --performance-bg: #e8faf4;
+}
+.respiraPerformanceExample h3 { margin: 0; color: #000; font-size: clamp(.95rem, 2vw, 1.2rem); font-weight: 850; }
+.respiraPerformance .respiraPerformanceEquation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .28em;
+  margin: 10px 0;
+  font-size: clamp(1.35rem, 3.2vw, 2.85rem);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.respiraPerformanceEquation > strong { font-size: 1.45em; font-weight: 900; }
+.respiraPerformanceMeter {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: var(--performance-track);
+}
+.respiraPerformanceMeter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--performance-accent);
+}
+.respiraPerformance .respiraPerformancePhrase { margin-top: 12px; }
+.respiraPerformance .respiraPerformanceFormula > .respiraPerformanceNeutral { margin-top: 15px; font-size: .94rem; }
+.respiraStateSteps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; margin: 20px 0 0; padding: 0; list-style: none; }
+.respiraStateSteps li { padding: clamp(12px, 2vw, 18px); border: 1px solid #99bfc1; border-top: 3px solid #00a78d; border-radius: 12px; background: #f0fffb; overflow-wrap: anywhere; }
+.respiraStateSteps li:nth-child(even) { border-color: #cabbda; border-top-color: #825ba0; background: #f4edf9; }
+.respiraState .respiraStateSteps h2 { margin: 0 0 8px; font-size: 1.15rem; }
+.respiraState .imagineWishesForm .imagineWishesHint { max-width: none; }
+.respiraStateGuide { display: grid; gap: 16px; margin: 24px 0; }
+.respiraStateGuide > section {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #96b8b2;
+  border-radius: 16px;
+  background: #f5fffb;
+}
+.respiraStateGuide > section:nth-child(2) { border-color: #bfb0d5; background: #f8f2ff; }
+.respiraStateGuide > section:last-child { border-color: #ddc197; background: #fff7ea; }
+.respiraState .respiraStateGuide h2 { margin: 0 0 10px; }
+.respiraStateGuide ul { margin: 10px 0 12px; padding-left: 1.3em; }
+.respiraStateGuide li + li { margin-top: 6px; }
+.respiraStateExamples { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 14px 0; }
+.respiraStateExamples > div { padding: clamp(12px, 2vw, 18px); border: 1px solid #21262528; border-radius: 10px; background: #fff; }
+.respiraStateExamples h3 { margin: 0 0 6px; font-weight: 850; }
+.respiraStateExamples ul { margin-bottom: 0; }
+.respiraStateGuide blockquote { margin: 17px 0 0; padding: 14px; border-left: 4px solid #976123; background: #ffecd2; font-weight: 850; }
+.respiraState .imagineWishesGrid2 { grid-template-columns: minmax(0, 1fr); }
+.respiraState .imagineWishesLabel { font-size: 1.14rem; font-weight: 850; }
+.respiraExercise .imagineWishesField { border-color: #9abfb1; background: #fff; }
+.respiraExercise :is(.imagineWishesLabel, textarea, .imagineWishesStatus, .imagineWorkBack) { color: #000; font-weight: 700; }
+.respiraExercise textarea::placeholder { color: #000; opacity: 1; }
+.respiraExercise .imagineWishesField textarea { min-height: 120px; border: 1px solid #739caa; background: #fff; }
+.respiraExercise .imagineWishesActions button { background: #aef3e2; color: #000; border-color: #4aa797; }
+.respiraExercise .imagineWishesActions button:enabled:hover { background: #90e7d0; color: #000; }
+.respiraExercise .imagineWishesActions button:disabled { background: #edf5f5; color: #000; border-color: #a4c4c6; }
+.respiraExercise .imagineWishesFieldHelp { color: #000; font-weight: 700; }
+.respiraPerformance .imagineWishesField {
+  grid-template-rows: auto auto 1fr auto;
+  border-top: 3px solid #16816e;
+  background: #eefaf7;
+}
+.respiraPerformance .imagineWishesField + .imagineWishesField { border-color: #dcbd9d; border-top-color: #a64c27; background: #fff7ed; }
+.respiraPerformance .imagineWishesLabel { font-size: clamp(1.2rem, 2.5vw, 1.55rem); font-weight: 850; }
+.respiraPerformance .imagineWishesField textarea { min-height: 156px; }
+.respiraInterferenceExamples {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.respiraInterferenceExamples li, .respiraInterferenceNote {
+  padding: 9px 11px;
+  border: 1px solid #192c2922;
+  border-radius: 8px;
+  background: #fff;
+}
+.respiraInterferenceExamples strong { display: block; margin-bottom: 2px; font-weight: 850; }
+.respiraInterferenceExamples span { display: block; }
+.respiraInterferenceNote { margin-top: 8px; background: #fff0dd; }
+.respiraPerformance .respiraInterferenceNote p { margin: 5px 0 0; }
+.respiraPast .respiraPastArt { display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: 3 / 1; object-fit: contain; }
+.respiraPast .respiraPastSubtitle {
+  max-width: none;
+  margin: 0 0 12px;
+  color: #000;
+  font-size: clamp(1.05rem, 2.4vw, 1.55rem);
+  font-weight: 850;
+}
+.respiraPast .imagineWishesGrid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.respiraPast .imagineWishesField {
+  grid-template-rows: auto 1fr auto;
+  border-top: 3px solid #a87b3d;
+  background: #fff9ee;
+}
+.respiraPast .imagineWishesField:nth-child(2) { border-top-color: #188377; background: #f0fbf7; }
+.respiraPast .imagineWishesField:nth-child(3) { border-top-color: #6d64aa; background: #f6f2fd; }
+.respiraPast .imagineWishesLabel { align-items: flex-start; font-size: 1.05rem; font-weight: 850; }
+.respiraPast .imagineWishesLabel span { color: #000; font: inherit; }
+.respiraPastQuote {
+  margin: 24px 0 0;
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid #7bb7ae;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #fff2df, #d8f6ee);
+  color: #000;
+  font-size: clamp(1.18rem, 3vw, 2rem);
+  font-weight: 850;
+}
+@media (max-width: 860px) {
+  .respiraPast .imagineWishesGrid3 { grid-template-columns: minmax(0, 1fr); }
+}
+.respiraPracticePage .respiraPracticeNotice { display: flex; align-items: flex-start; gap: 9px; }
+.respiraPracticeNotice svg, .respiraPracticePlay svg { flex: none; }
+.respiraPracticeEditor { min-width: 0; margin: 22px 0 0; padding: 0; border: 0; }
+.respiraPracticeTracks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.respiraPracticeTrack { display: grid; gap: 12px; min-width: 0; padding: clamp(14px, 3vw, 22px); border: 1px solid #9abfb1; border-top: 3px solid #00a78d; border-radius: 12px; background: #e8faf6; }
+.respiraPracticeTrack[data-track="grinta"] { border-color: #dfc5a2; border-top-color: #b2712f; background: #fff3e1; }
+.respiraPracticePage .respiraPracticeTrack h2, .respiraPracticePage .respiraPracticeTrack p { margin: 0; }
+.respiraPracticePage .respiraPracticeTrack h3 { margin: 0 0 6px; color: #000; font-size: 1.05rem; font-weight: 850; }
+.respiraPracticePage audio { width: 100%; }
+.respiraPracticePlay { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 13px; border: 1px solid #4aa797; border-radius: 9px; background: #aef3e2; color: #000; font: inherit; font-weight: 800; cursor: pointer; }
+.respiraPracticeTried { display: flex; gap: 8px; align-items: center; min-height: 44px; color: #000; font-weight: 800; cursor: pointer; }
+.respiraPracticeTried input { width: 20px; height: 20px; margin: 0; accent-color: #176957; }
+.respiraPracticePage select { width: 100%; min-width: 0; min-height: 44px; padding: 8px; border: 1px solid #739caa; border-radius: 8px; background: #fff; color: #000; font: inherit; font-weight: 700; }
+.respiraPracticePage select:focus-visible { outline: 2px solid #27675b; outline-offset: 2px; }
+.respiraPracticePage summary { color: #000; font-weight: 800; }
+.respiraPracticePage .imagineWishesField textarea { min-height: 80px; }
+.respiraPracticeChoice .imagineWishesField { margin-top: 10px; }
+
+@media (max-width: 900px) {
+  .respiraStateSteps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.respiraPerformance .imagineWishesGrid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.respiraPerformance .imagineWishesGrid3 > :last-child { grid-column: 1 / -1; }
+
+@media (max-width: 720px) {
+  .respiraPerformancePair,
+  .respiraPerformance .imagineWishesGrid2,
+  .respiraPerformance .imagineWishesGrid3 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .respiraStateSteps,
+  .respiraStateExamples,
+  .respiraPracticeTracks { grid-template-columns: minmax(0, 1fr); }
+}

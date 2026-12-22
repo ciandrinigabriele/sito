@@ -1,0 +1,160 @@
+.personalValues { min-height: 100vh; background: #f4f4ec; color: #172b24; padding: clamp(1rem, 5vw, 4rem); }
+.personalValues > header, .pvCard { max-width: 720px; margin-inline: auto; }
+.personalValues > header, .pvCard nav { display: flex; gap: .75rem; justify-content: space-between; flex-wrap: wrap; }
+.personalValues > header { margin-bottom: 1rem; font-size: .9rem; }
+.pvCard { background: white; border: 1px solid #dbe3da; border-radius: 1.25rem; padding: clamp(1rem, 5vw, 3rem); }
+.pvCard h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 1rem 0; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.pvLessonArt { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: .85rem; margin-top: 1rem; background: #101f30; }
+.pvPrompt { background: #f4f7ed; border: 1px solid #237252; border-radius: .75rem; padding: 1rem; line-height: 1.55; }
+.pvStep { font-weight: 700; margin: 0 0 .5rem; }
+.pvCard progress, .pvCard video { width: 100%; accent-color: #237252; }
+.pvInstructions { line-height: 1.55; margin-bottom: 1.25rem; }
+.pvCard label { display: grid; gap: .35rem; margin-bottom: .85rem; font-weight: 600; }
+.pvCard input, .pvCard textarea, .pvCard select { width: 100%; padding: .65rem; border: 1px solid #899e92; border-radius: .5rem; font: inherit; color: inherit; background: #fcfdfb; }
+.pvCard button { min-height: 44px; min-width: 44px; border: 1px solid #234738; color: #173227; background: #cbff45; border-radius: .5rem; padding: .5rem .75rem; font: inherit; font-weight: 700; cursor: pointer; }
+.pvCard button:disabled { opacity: .45; cursor: default; }
+.pvCard nav { margin-top: 1.25rem; }
+.pvRankGuide { background: #edf4ed; border-left: 4px solid #237252; border-radius: .75rem; padding: 1rem; }
+.pvRankGuide ol { list-style: none; padding: 0; counter-reset: compass-instruction; }
+.pvRankGuide li { display: grid; grid-template-columns: 1.8rem 1fr; align-items: start; gap: .65rem; counter-increment: compass-instruction; margin-block: .6rem; }
+.pvRankGuide li::before { content: counter(compass-instruction); display: grid; place-items: center; min-height: 1.8rem; border-radius: 50%; background: #c9ee9a; font-weight: 800; }
+.pvRankGuide p, .pvOrderNote { font-size: .9rem; }
+.pvTopRankLabel { display: inline-block; margin: 1.25rem 0 .45rem; border-radius: 999px; background: #c9ee9a; padding: .25rem .7rem; font-size: .88rem; font-weight: 800; }
+.pvRanking { position: relative; margin: 0 0 1.25rem; padding: 0; list-style: none; }
+.personalValues .pvRanking li { display: grid; position: relative; min-height: 64px; align-items: center; grid-template-columns: 2.45rem minmax(0, 1fr) auto; gap: .45rem; margin-bottom: .55rem; background: #fff; border: 1px solid #237252; border-radius: 12px; padding: .4rem; overflow-wrap: anywhere; box-shadow: 0 2px 6px #19372614; user-select: none; cursor: grab; }
+.personalValues .pvRanking li[data-top] { background: #edf4ed; border-width: 2px; }
+.personalValues .pvRanking li[data-held] { z-index: 1; background: #edf4ed; box-shadow: 0 8px 18px #19372648; scale: 1.02; cursor: grabbing; }
+.pvRanking li[data-held]::after { content: ''; position: absolute; inset: auto .35rem -.35rem; height: 3px; border-radius: 99px; background: #237252; pointer-events: none; }
+.pvRankNumber { display: grid; justify-self: start; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: 50%; background: #c9ee9a; color: #000; font-size: 1.6rem; font-weight: 800; }
+.pvRankName strong { font-size: 1.15rem; }
+.pvRankControls { display: flex; align-items: center; gap: .2rem; }
+.pvCard .pvRankControls button { padding: .25rem; background: #edf4ed; }
+.pvGrip { display: grid; place-items: center; width: 44px; min-height: 44px; font-size: 1.5rem; touch-action: none; user-select: none; cursor: grab; }
+.pvRanking li[data-held] .pvGrip { cursor: grabbing; }
+.pvCompareCount { font-weight: 800; margin-bottom: .3rem; }
+.pvCompare progress { display: block; height: 8px; border: 0; border-radius: 99px; overflow: hidden; background: #c9ee9a; }
+.pvCompare progress::-webkit-progress-bar { background: #c9ee9a; }
+.pvCompare progress::-webkit-progress-value { background: #237252; }
+.pvCompare progress::-moz-progress-bar { background: #237252; }
+.pvCompareChoices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; margin: .8rem 0; }
+.pvCard .pvCompareChoices button { display: grid; position: relative; place-items: center; min-height: 120px; min-width: 0; background: #edf4ed; border: 2px solid #237252; border-radius: 12px; font-size: 1.4rem; overflow-wrap: anywhere; }
+.pvCard .pvCompareChoices button:is(:hover, :focus-visible, [aria-pressed="true"]) { background: #c9ee9a; }
+.pvCard .pvCompareChoices button[data-picked] { background: #cbff45; }
+.pvCompareChoices button span { position: absolute; inset: .35rem .55rem auto auto; }
+.pvCompareResult { padding-left: 1.45rem; }
+.pvCompareResult li { margin-block: .7rem; overflow-wrap: anywhere; }
+.pvCompareResult span { display: block; font-size: .88rem; margin-block: .1rem .25rem; }
+.pvCard .pvCompareReset { font-size: .88rem; text-decoration: underline; background: transparent; padding-inline: .5rem; }
+.pvCard .pvOrder button:disabled { opacity: 1; color: #43584e; background: #e7eee7; border-color: #83988a; }
+.pvVisuallyHidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.pvSummary li { padding: .25rem; break-inside: avoid; overflow-wrap: anywhere; }
+.pvSummary h2 { margin-bottom: .25rem; }
+.personalValues, .personalValues :is(header, section, h1, h2, h3, a, p, span,
+strong, label, legend, summary, li, input, textarea, select, option, button) { color: #000; }
+.personalValues :is(input, textarea)::placeholder { color: #000; opacity: 1; }
+.personalValues .pvCard, .personalValues input,
+.personalValues textarea, .personalValues select { border: 1px solid #237252; }
+.pvValue, .pvValue fieldset { border: 1px solid #237252; border-radius: .65rem; padding: .8rem; margin: .75rem 0; min-width: 0; }
+.pvValue fieldset.pvScaleField { border: 0; border-top: 1px solid #d4e2d6; border-radius: 0; padding: .7rem 0 0; margin: .7rem 0 0; }
+.pvValue > h3 { margin: 0; overflow-wrap: anywhere; }
+.pvValue summary { cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+.pvCriterion { display: grid; gap: .5rem; padding: .6rem 0; }
+.pvSummary > li { break-inside: auto; }
+.personalValues .pvOrigins { display: block; color: #000; font-size: .85rem; }
+.pvReflection { margin-block: 1rem; }
+.pvReflectionPrint { display: none; }
+.pvCard input:not([type="radio"]), .pvCard select { min-height: 44px; }
+.pvCard :focus-visible { outline: 3px solid #306341; outline-offset: 3px; }
+.pvCard label, .pvCard legend { font-weight: 750; overflow-wrap: anywhere; }
+.pvCard h2 { font-size: clamp(1.25rem, 3.5vw, 1.65rem); line-height: 1.2; margin: .4rem 0 .75rem; }
+.pvCard h3, .pvCard h4 { margin-block: .6rem .25rem; }
+.pvCard button, .pvCard select { max-width: 100%; overflow-wrap: anywhere; }
+.pvButtons { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; margin-block: .6rem; }
+.pvChain, .pvSavedAnswer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pvValidation { font-weight: 800; border-left: 4px solid #aa512e; padding-left: .65rem; }
+.pvAudio { margin-block: .5rem 1rem; }
+.pvAudio audio { display: block; width: 100%; }
+.pvScale { display: flex; flex-wrap: wrap; gap: .35rem; }
+.pvScale > label { position: relative; margin-bottom: 0; cursor: pointer; }
+.pvScale input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.pvScale span { display: grid; min-width: 44px; min-height: 44px; place-items: center; border: 1px solid #2c5e44; border-radius: .5rem; }
+.pvScale input:checked + span { background: #c9ee9a; box-shadow: inset 0 0 0 2px #2c5e44; }
+.pvScale input:focus-visible + span { outline: 3px solid #306341; outline-offset: 2px; }
+.pvScaleLimits { display: flex; justify-content: space-between; gap: .5rem; margin-top: .5rem; font-size: .88rem; }
+.pvScaleLimits span:last-child { text-align: right; }
+.pvWorkFit .pvWorkOptions { gap: .55rem; }
+.pvWorkOptions span { min-width: 62px; padding-inline: .65rem; }
+.pvFutureExamples p { margin: 0; }
+.pvFutureExamples p + p { margin-top: .85rem; }
+.pvStepIndex { flex: 1 0 100%; }
+.pvStepIndex summary, .pvValue summary { display: list-item; align-content: center; min-height: 44px; cursor: pointer; }
+.pvStepIndex ol { display: grid; gap: .4rem; padding-left: 1.4rem; }
+.pvStepIndex button { display: flex; flex-wrap: wrap; gap: .2rem .7rem; justify-content: space-between; width: 100%; background: #ecf2e7; text-align: left; }
+.pvStepIndex button[aria-current] { border-width: 2px; background: #d3ecb2; }
+.pvStepIndex span { font-weight: 500; }
+.pvTopValues { padding-left: 1.3rem; }
+.pvTopValues li { padding: .35rem 0; overflow-wrap: anywhere; }
+.pvTopValues strong { font-size: 1.14rem; }
+.pvTopValues p { margin: .2rem 0; }
+.pvFinal { display: grid; gap: .9rem; }
+.pvConditions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); gap: .55rem; }
+.pvConditions > div, .pvUpgrade { background: #edf4e8; border: 1px solid #9db19a; border-radius: .7rem; padding: .75rem; min-width: 0; }
+.pvConditions dt { font-weight: 800; }
+.pvConditions dd { margin: .25rem 0 0; }
+.personalValues .pvUpgrade a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; text-decoration: underline; overflow-wrap: anywhere; }
+.personalValues .pvCard:has(.pvNext) { max-width: 880px; }
+.pvNext { display: grid; gap: clamp(1.15rem, 3vw, 1.8rem); margin-block: 1.25rem 1.75rem; }
+.pvNextHero { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); background: #e9f1e8; border: 1px solid #aebfb2; border-radius: 1rem; overflow: hidden; }
+.pvNextLead { align-self: center; padding: clamp(1.15rem, 3.5vw, 2.5rem); }
+.pvNextLead h1 { margin: 0 0 .8rem; font-size: clamp(1.95rem, 3.8vw, 2.85rem); }
+.pvNextLead p { line-height: 1.55; }
+.pvNextSignature { font-weight: 800; margin: 1.1rem 0 0; }
+.pvNextPortrait { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.pvNextPhases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.pvNextPhases li { overflow: hidden; border: 1px solid #bacabb; border-radius: .8rem; background: #f7faf4; }
+.pvNextPhases img { display: block; width: 100%; height: auto; aspect-ratio: 1.65; object-fit: cover; }
+.pvNextPhases li > div { padding: .8rem .95rem 1rem; }
+.pvNextPhases h2 { margin: 0 0 .45rem; }
+.pvNextPhases p { margin: 0; line-height: 1.5; }
+.pvNextOffer { background: #dcefd1; border: 1px solid #237252; border-radius: 1rem; padding: clamp(1rem, 3vw, 1.7rem); }
+.pvNextOffer h2 { margin-top: 0; }
+.pvNextOffer p { margin: .55rem 0; line-height: 1.5; }
+.pvNextOffer .pvNextPrice { font-weight: 750; margin-bottom: .95rem; }
+.pvNextPrice strong { font-size: 1.8rem; }
+.personalValues .pvNextAction, .personalValues .pvReturnLink { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; max-width: 100%; font-weight: 800; }
+.personalValues .pvNextAction { gap: .65rem; padding: .7rem 1rem; border: 1px solid #234738; border-radius: .55rem; background: #cbff45; text-decoration: none; }
+.personalValues .pvNextAction:hover { background: #ddff88; }
+.pvNextAction svg { flex: none; }
+.personalValues .pvReturnLink { text-decoration: underline; }
+@media (max-width: 600px) {
+  .pvLessonArt { aspect-ratio: 2 / 1; }
+  .pvCompareChoices { grid-template-columns: minmax(0, 1fr); }
+  .pvNextHero, .pvNextPhases { grid-template-columns: minmax(0, 1fr); }
+  .pvNextPortrait { height: clamp(210px, 67vw, 310px); }
+  .pvNextPhases li { display: grid; grid-template-columns: minmax(95px, 36%) minmax(0, 1fr); align-items: stretch; }
+  .pvNextPhases img { height: 100%; min-height: 105px; aspect-ratio: auto; }
+  .pvNextPhases h2 { font-size: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.personalValues) { scroll-behavior: auto; }
+  .personalValues .pvRanking li[data-held] { scale: none; }
+}
+@media print {
+  @page { size: A4; margin: 13mm; }
+  html:has(.personalValues), body:has(.personalValues) { background: white; }
+  .pvReflection label { display: none; }
+  .pvReflectionPrint { display: block; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .personalValues .pvCard, .personalValues .pvCard * { visibility: visible; }
+  .personalValues, .personalValues .pvCard { background: white; color: black; padding: 0; border: 0; border-radius: 0; min-height: 0; }
+  .personalValues .pvCard { font-size: 10pt; line-height: 1.35; }
+  .personalValues .pvCard h1 { margin-top: 0; }
+  .pvFinal { display: block; }
+  .pvOrder, .pvNext { display: none; }
+  .pvFinal > * { margin-bottom: .4rem; }
+  .pvFinal h2 { font-size: 15pt; }
+  .pvFinal :is(h2,h3,h4) { break-after: avoid; }
+  .pvFinal p { margin-block: .45rem; }
+  .pvFinal .pvConditions { grid-template-columns: repeat(2, 1fr); }
+  .pvSummaryHeader { break-inside: avoid; }
+  .personalValues > header, .pvCard nav, .pvCard button, .pvCard video, .pvCard audio, .pvCard progress, .pvInstructions, .pvLessonArt, .pvNoPrint, .pvStep { display: none !important; }
+}

@@ -1,0 +1,72 @@
+.valuesSales {
+  --vs-ink: #17241e;
+  --vs-paper: #f7f4e9;
+  --vs-green: #203d32;
+  --vs-accent: #d6ed9c;
+  --vs-width: min(1200px, calc(100% - clamp(36px, 10vw, 144px)));
+  background: var(--vs-paper);
+  color: var(--vs-ink);
+  font-family: 'Manrope', system-ui, sans-serif;
+  line-height: 1.65;
+}
+.valuesSales :is(h1, h2, h3) { margin: 0; line-height: 1.08; letter-spacing: -.042em; }
+.valuesSales :is(h1,h2) { font-family: Georgia, serif; }
+.valuesSales h2 { font-size: clamp(32px, 4vw, 57px); }
+.valuesSales h3 { font-size: clamp(19px, 2.15vw, 28px); }
+.valuesSales :focus-visible { outline: 3px solid #6f843d; outline-offset: 4px; }
+
+.valuesSalesHeader, .valuesSalesFooter { display: flex; flex-wrap: wrap; gap: .75rem 1.2rem; align-items: center; justify-content: space-between; padding: 18px max(18px, calc((100% - 1200px) / 2)); background: #12271f; color: #fff9e7; }
+.valuesSalesBrand, .valuesSalesHeaderCta { display: inline-flex; gap: .65rem; align-items: center; font-weight: 750; font-size: .88rem; }
+.valuesSalesBrand > span { display: grid; min-width: 40px; min-height: 40px; place-items: center; border: 1px solid #aeb47e; border-radius: 50%; color: #e2bf7f; font-family: Georgia, serif; }
+.valuesSalesHeaderCta { padding: .5rem .85rem; border: 1px solid #aeb47e; border-radius: 8px; min-height: 44px; }
+.valuesSalesHeaderCta:hover, .valuesSalesFooter a:hover { text-decoration: underline; }
+
+.valuesSalesHero { display: grid; align-items: center; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(26px, 5vw, 78px); padding: clamp(36px, 7vw, 102px) max(18px, calc((100% - 1200px) / 2)); background: #12271f; color: #fff9e7; }
+.valuesSalesHeroCopy { min-width: 0; }
+.valuesSalesHero h1 { font-size: clamp(51px, 6.1vw, 88px); }
+.valuesSalesHero h1 em { color: #e7cd89; }
+.valuesSalesLead { max-width: 35ch; margin-block: 1.25rem 1.65rem; font-size: clamp(16px, 1.5vw, 21px); }
+.valuesSalesActions { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem 1rem; font-size: .9rem; }
+.valuesSalesPrimary, .valuesSalesOfferCard > a { display: inline-flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .75rem 1rem; min-height: 49px; border-radius: 8px; background: var(--vs-accent); color: #18251b; font-weight: 800; }
+.valuesSalesPrimary:hover, .valuesSalesOfferCard > a:hover { background: #edf8cf; }
+.valuesSalesHeroVisual { margin: 0; border: 1px solid #9a8b61; border-radius: 20px 82px 20px 20px; overflow: hidden; box-shadow: 0 12px 40px #060e0bb0; }
+.valuesSalesHeroVisual img { width: 100%; aspect-ratio: 1.45; object-fit: cover; }
+
+.valuesSalesMethod, .valuesSalesIncluded, .valuesSalesSample, .valuesSalesOffer, .valuesSalesFaq { width: var(--vs-width); margin-inline: auto; padding-block: clamp(36px, 6vw, 83px); }
+.valuesSalesBenefitGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin-top: 1.3rem; }
+.valuesSalesBenefitGrid article, .valuesSalesSampleGrid article { border: 1px solid #c9cdb8; background: #fffdf6; border-radius: 15px; padding: clamp(16px, 2.7vw, 32px); }
+.valuesSalesBenefitGrid h3 { margin-top: .6rem; }
+.valuesSalesBenefitGrid svg { color: #4a6945; }
+.valuesSalesBenefitGrid p { margin: .65rem 0 0; }
+.valuesSalesIncluded { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); gap: clamp(15px, 5vw, 70px); border-block: 1px solid #cbcdbb; }
+.valuesSalesIncluded ul { display: grid; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.valuesSalesIncluded li { display: grid; grid-template-columns: 22px 1fr; gap: .4rem; border-bottom: 1px solid #cbcdbb; padding-bottom: .5rem; }
+.valuesSalesIncluded svg { margin-top: .15rem; color: #416244; }
+
+.valuesSalesSample > p { max-width: 67ch; }
+.valuesSalesSampleGrid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+.valuesSalesSampleGrid h3 { margin-bottom: .85rem; }
+.valuesSalesSampleTakeaway { margin-bottom: 0; }
+.valuesSalesOffer { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(15px, 5vw, 72px); align-items: center; background: #e7edd9; border-radius: 15px; padding-inline: clamp(18px, 4.5vw, 58px); scroll-margin-top: 15px; }
+.valuesSalesEyebrow { display: flex; gap: .45rem; align-items: center; font-size: .87rem; font-weight: 750; margin-top: 0; }
+.valuesSalesPrice { display: flex; align-items: baseline; flex-wrap: wrap; gap: .65rem; margin-top: .9rem; }
+.valuesSalesPrice strong { font-size: clamp(42px, 6vw, 67px); line-height: 1; }
+.valuesSalesPrice span { font-size: .9rem; font-weight: 700; }
+.valuesSalesOfferCard { background: var(--vs-green); color: #fff9e7; border-radius: 12px; padding: .9rem 1rem 1.1rem; }
+.valuesSalesOfferCard p { margin-top: 0; }
+
+.valuesSalesFaqGrid { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; margin-top: 1.2rem; }
+.valuesSalesFaqGrid article { border-top: 1px solid #bfc7b3; padding-block: .9rem; }
+.valuesSalesFaqGrid h3 { color: #0c140e; font-weight: 800; }
+.valuesSalesFaqGrid p { margin: .5rem 0 0; }
+.valuesSalesFooter { font-size: .86rem; }
+.valuesSalesFooter div { display: flex; gap: 1rem; }
+
+@media (max-width: 760px) {
+  .valuesSalesHero, .valuesSalesBenefitGrid, .valuesSalesIncluded, .valuesSalesSampleGrid, .valuesSalesOffer, .valuesSalesFaqGrid { grid-template-columns: minmax(0, 1fr); }
+  .valuesSalesHeroVisual { width: min(100%, 520px); border-top-right-radius: 54px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.valuesSales) { scroll-behavior: auto; }
+}
+

@@ -1,4 +1,4 @@
-import { buildWorkbookPdf } from './lib/workbook-pdf.js'
+import { buildWorkbookPdf } from '../server-lib/workbook-pdf.js'
 import { ratingQuestionIds, requiredQuestionIds, workbookQuestions, workbookSections } from '../src/workbookQuestions.js'
 
 const OWNER_EMAIL = 'ciandrini.gabriele@gmail.com'
@@ -87,7 +87,7 @@ const answerHtml = (sections) => sections.map((section) => `
       </div>`).join('')}
   </section>`).join('')
 
-const emailShell = ({ eyebrow, title, intro, content = '', cta = '' }) => `<!doctype html><html><body style="margin:0;background:#eef0ea;padding:24px 10px"><main style="max-width:680px;margin:auto;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 14px 45px rgba(16,23,22,.1)"><header style="padding:34px;background:#101716;color:#fff"><p style="margin:0 0 20px;color:#cbff45;font:700 10px Arial,sans-serif;letter-spacing:1.5px">${eyebrow}</p><h1 style="margin:0;font:700 34px/1.04 Arial,sans-serif">${title}</h1></header><div style="padding:30px"><p style="margin:0;color:#4d5753;font:400 16px/1.65 Arial,sans-serif">${intro}</p>${content}${cta}</div><footer style="padding:20px 30px;border-top:1px solid #ecece8;color:#7a837f;font:400 11px/1.5 Arial,sans-serif">Gabriele Ciandrini · Respira. Immagina. Agisci.<br>Questa e-mail è stata inviata soltanto per consegnare il workbook richiesto.</footer></main></body></html>`
+const emailShell = ({ eyebrow, title, intro, content = '', cta = '' }) => `<!doctype html><html><body style="margin:0;background:#eef0ea;padding:24px 10px"><main style="max-width:680px;margin:auto;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 14px 45px rgba(16,23,22,.1)"><header style="padding:34px;background:#101716;color:#fff"><p style="margin:0 0 20px;color:#cbff45;font:700 10px Arial,sans-serif;letter-spacing:1.5px">${eyebrow}</p><h1 style="margin:0;font:700 34px/1.04 Arial,sans-serif">${title}</h1></header><div style="padding:30px"><p style="margin:0;color:#4d5753;font:400 16px/1.65 Arial,sans-serif">${intro}</p>${content}${cta}</div><footer style="padding:20px 30px;border-top:1px solid #ecece8;color:#7a837f;font:400 11px/1.5 Arial,sans-serif">Gabriele Ciandrini · Respira. Immagina. Agisci.<br>Questa e-mail è stata inviata soltanto per consegnare la guida richiesta.</footer></main></body></html>`
 
 const resend = async ({ apiKey, from, to, subject, html, attachment, idempotencyKey }) => {
   const response = await fetch('https://api.resend.com/emails', {
@@ -98,7 +98,7 @@ const resend = async ({ apiKey, from, to, subject, html, attachment, idempotency
       to: [to],
       subject,
       html,
-      attachments: attachment ? [{ filename: 'workbook-dove-sei-adesso.pdf', content: attachment }] : undefined,
+      attachments: attachment ? [{ filename: 'prima-di-cambiare-direzione.pdf', content: attachment }] : undefined,
     }),
   })
   if (!response.ok) throw new Error(`RESEND_${response.status}`)
@@ -145,7 +145,19 @@ export default async function handler(req, res) {
     const tracking = trackingFrom(body)
     const submittedAt = new Intl.DateTimeFormat('it-IT', { dateStyle: 'long', timeZone: 'Europe/Rome' }).format(new Date())
     const sections = responseSections(data.answers)
-    const pdf = buildWorkbookPdf({ name: data.name, email: data.email, submittedAt, sections })
+    const pdf = buildWorkbookPdf({
+      name: data.name,
+      email: data.email,
+      submittedAt,
+      sections,
+      title: ['Prima di cambiare', 'direzione'],
+      subtitle: 'Fai chiarezza sul tuo punto di partenza',
+      eyebrow: 'GUIDA PERSONALE',
+      footerLabel: 'Preparazione alla sessione di orientamento',
+      closingTitle: ['Ora sei', 'piu preparato.'],
+      closingBody: ['Questa guida non assegna etichette e non decide al posto tuo.', 'Porta le tue risposte nella sessione: partiremo da qui.'],
+      nextLabel: 'Richiedi la sessione gratuita con Gabriele.',
+    })
     const attachment = pdf.toString('base64')
 
     await supabaseRequest({
@@ -165,21 +177,21 @@ export default async function handler(req, res) {
     })
 
     const participantHtml = emailShell({
-      eyebrow: 'IL TUO WORKBOOK PERSONALE',
-      title: `${escapeHtml(data.name.split(' ')[0])}, la tua fotografia è pronta.`,
-      intro: 'In allegato trovi la copia personale delle tue risposte. Rileggila senza giudicarti: serve a rendere visibile il punto da cui stai partendo, non ad assegnarti un’etichetta.',
-      cta: '<p style="margin:26px 0 0"><a href="https://gabrieleciandrini.com/incontro-gratuito/" style="display:inline-block;padding:14px 20px;border-radius:999px;background:#cbff45;color:#101716;text-decoration:none;font:700 14px Arial,sans-serif">Confronta le risposte con Gabriele →</a></p>',
+      eyebrow: 'LA TUA GUIDA PERSONALE',
+      title: `${escapeHtml(data.name.split(' ')[0])}, la tua preparazione è pronta.`,
+      intro: 'In allegato trovi la copia personale delle tue risposte. Rileggila prima della sessione: rende visibile il punto da cui partire e ci permette di andare subito al nodo più importante.',
+      cta: '<p style="margin:26px 0 0"><a href="https://gabrieleciandrini.com/incontro-gratuito/" style="display:inline-block;padding:14px 20px;border-radius:999px;background:#cbff45;color:#101716;text-decoration:none;font:700 14px Arial,sans-serif">Richiedi la sessione gratuita →</a></p>',
     })
     const ownerHtml = emailShell({
-      eyebrow: 'NUOVO WORKBOOK COMPILATO',
-      title: `${escapeHtml(data.name)} ha completato il workbook.`,
+      eyebrow: 'NUOVA GUIDA COMPILATA',
+      title: `${escapeHtml(data.name)} ha preparato la sessione.`,
       intro: `E-mail: <a href="mailto:${escapeHtml(data.email)}">${escapeHtml(data.email)}</a>. In allegato trovi il riepilogo completo.`,
       content: answerHtml(sections),
     })
 
     await Promise.all([
-      resend({ apiKey: resendKey, from, to: data.email, subject: 'Il tuo workbook personale: Dove sei adesso?', html: participantHtml, attachment, idempotencyKey: `workbook-${data.submissionId}-participant` }),
-      resend({ apiKey: resendKey, from, to: ownerEmail, subject: `Nuovo workbook compilato - ${data.name}`, html: ownerHtml, attachment, idempotencyKey: `workbook-${data.submissionId}-owner` }),
+      resend({ apiKey: resendKey, from, to: data.email, subject: 'Prima di cambiare direzione - la tua guida personale', html: participantHtml, attachment, idempotencyKey: `workbook-${data.submissionId}-participant` }),
+      resend({ apiKey: resendKey, from, to: ownerEmail, subject: `Nuova preparazione alla sessione - ${data.name}`, html: ownerHtml, attachment, idempotencyKey: `workbook-${data.submissionId}-owner` }),
     ])
 
     await supabaseRequest({

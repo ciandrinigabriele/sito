@@ -6,7 +6,12 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/prerender.mjs && node scripts/verify-seo.mjs && node scripts/audit-seo-deep.mjs --strict && node scripts/verify-meta-publisher.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:course": "node --test test/ria-v2.test.mjs test/ria-answers.test.mjs scripts/compass.test.mjs",
+    "test:stripe": "node --test scripts/stripe-integration.test.mjs",
+    "test:workbook": "node scripts/test-workbook-backend.mjs",
+    "test": "pnpm run test:course && pnpm run test:stripe && pnpm run test:workbook",
+    "verify": "node scripts/verify-all.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",

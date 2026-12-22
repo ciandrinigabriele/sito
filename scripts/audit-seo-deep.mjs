@@ -5,6 +5,10 @@ const root = process.cwd()
 const dist = path.join(root, 'dist')
 const origin = 'https://gabrieleciandrini.com'
 const isProduction = process.env.VERCEL_ENV === 'production'
+const privateRoutes = ['/workbook-stato-attuale/', '/workbook-paure-limiti-vincoli/', '/bussola-valori-obiettivo/', '/grazie-per-il-workbook/', '/proposta-percorso/']
+const isPrivateRoute = (route) => privateRoutes.includes(route) || route.startsWith('/area-clienti/')
+// Pagine raggiunte da link esterni (link in bio dei social), senza link nel corpo del sito.
+const externalEntryRoutes = ['/inizia/']
 
 const walk = (directory) => fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
   const absolute = path.join(directory, entry.name)
@@ -73,23 +77,24 @@ const inbound = new Map(pages.map((page) => [page.route, 0]))
 const issues = []
 
 for (const page of pages) {
-  if (page.title.length < 30 || page.title.length > 65) {
+  const isPrivate = isPrivateRoute(page.route)
+  if (!isPrivate && (page.title.length < 30 || page.title.length > 65)) {
     issues.push({ severity: 'warning', route: page.route, issue: `title di ${page.title.length} caratteri` })
   }
-  if (page.description.length < 100 || page.description.length > 165) {
+  if (!isPrivate && (page.description.length < 100 || page.description.length > 165)) {
     issues.push({ severity: 'warning', route: page.route, issue: `description di ${page.description.length} caratteri` })
   }
   if (page.h1.length !== 1) {
     issues.push({ severity: 'error', route: page.route, issue: `${page.h1.length} H1` })
   }
-  if (page.h2.length === 0 && !['/'].includes(page.route)) {
+  if (page.h2.length === 0 && !isPrivate && page.route !== '/') {
     issues.push({ severity: 'warning', route: page.route, issue: 'nessun H2' })
   }
   if (page.canonical !== `${origin}${page.route}`) {
     issues.push({ severity: 'error', route: page.route, issue: `canonical errato: ${page.canonical}` })
   }
   const robotTokens = page.robots.split(',').map((token) => token.trim())
-  const shouldBeNoindex = !isProduction || ['/workbook-stato-attuale/', '/workbook-paure-limiti-vincoli/', '/bussola-valori-obiettivo/', '/grazie-per-il-workbook/', '/proposta-percorso/'].includes(page.route)
+  const shouldBeNoindex = !isProduction || isPrivate
   if (shouldBeNoindex ? !robotTokens.includes('noindex') : (!robotTokens.includes('index') || !robotTokens.includes('follow') || robotTokens.includes('noindex'))) {
     issues.push({ severity: 'error', route: page.route, issue: `robots non coerente con l'ambiente: ${page.robots}` })
   }
@@ -129,7 +134,7 @@ for (const [description, owners] of descriptionOwners) {
   if (description && owners.length > 1) issues.push({ severity: 'error', route: owners.join(', '), issue: 'meta description duplicata' })
 }
 for (const [route, count] of inbound) {
-  if (!['/', '/bussola-valori-obiettivo/', '/grazie-per-il-workbook/', '/proposta-percorso/'].includes(route) && count === 0) issues.push({ severity: 'warning', route, issue: 'pagina orfana nel corpo HTML statico' })
+  if (route !== '/' && !isPrivateRoute(route) && !externalEntryRoutes.includes(route) && count === 0) issues.push({ severity: 'warning', route, issue: 'pagina orfana nel corpo HTML statico' })
 }
 
 const summary = {

@@ -35,7 +35,7 @@ const dryRun = await invoke({
   authorization: 'Bearer local-verification-secret',
   body: {
     articleUrl: 'https://gabrieleciandrini.com/articoli/',
-    imageUrl: 'https://gabrieleciandrini.com/media/career-bridge-og.png',
+    imageUrl: 'https://gabrieleciandrini.com/media/gabriele-social-preview-v2.jpg',
     message: 'Controllo locale del flusso sicuro di pubblicazione Meta.',
     platforms: ['facebook', 'instagram'],
     dryRun: true,
@@ -70,7 +70,7 @@ globalThis.fetch = async (url, options) => {
           <title>Titolo di riserva</title>
           <meta content="Cambiare lavoro senza buttarsi nel vuoto" property="og:title">
           <meta name="description" content="Una guida concreta per affrontare il cambiamento professionale.">
-          <meta property="og:image" content="/media/career-bridge-og.png">
+          <meta property="og:image" content="/media/gabriele-social-preview-v2.jpg">
         </head><body><h1>Articolo</h1></body></html>`
     },
   }
@@ -89,7 +89,7 @@ if (
   preparedArticle.statusCode !== 200
   || preparedArticle.payload?.prepared !== true
   || preparedArticle.payload?.article?.title !== 'Cambiare lavoro senza buttarsi nel vuoto'
-  || preparedArticle.payload?.publicationPlan?.imageUrl !== 'https://gabrieleciandrini.com/media/career-bridge-og.png'
+  || preparedArticle.payload?.publicationPlan?.imageUrl !== 'https://gabrieleciandrini.com/media/gabriele-social-preview-v2.jpg'
 ) {
   throw new Error(`Preparazione articolo Meta non valida: ${JSON.stringify(preparedArticle.payload)}`)
 }

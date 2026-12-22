@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import ReactDOM from 'react-dom/client'
 import {
   ArrowDown, ArrowLeft, ArrowRight, BookOpen, CalendarDays, Check, ChevronRight, Compass,
-  MapPin, Menu, MessageCircle, Quote, X
+  MapPin, Menu, MessageCircle, Quote, ShieldCheck, X
 } from 'lucide-react'
 import { supabase } from './supabase'
 import { LeadLandingPage, LeadThankYouPage } from './LandingPage'
@@ -11,10 +11,14 @@ import { SessionWorkbookPage } from './SessionWorkbook'
 import { ValuesGoalWorkbookPage } from './ValuesGoalWorkbook'
 import { SocialHubPage } from './SocialHubPage'
 import { ProposalPage } from './ProposalPage'
+import { CoursePage } from './CoursePage'
+import { coursePage } from './course-page-data'
+import { ValuesCompassSalesPage } from './ValuesCompassSalesPage'
 import { WORKBOOK_PATH } from './workbookQuestions'
 import { SESSION_WORKBOOK_PATH } from './sessionWorkbookData'
 import { VALUES_GOAL_PATH } from './valuesGoalData'
 import { imageForItem, optimizedHtmlFor, pageHeadingFor, seoDescriptionFor, seoTitleFor } from './data/seo-meta'
+import { studioPhotos } from './data/studio-photos'
 import './styles.css'
 import { socialVideoPosts, videoForPath } from './data/social-videos'
 
@@ -24,12 +28,11 @@ const AMAZON_URL = 'https://amzn.eu/d/0ec3bLMb'
 const PRIVACY_URL = '/privacy-policy/'
 const COOKIE_URL = '/cookie-policy/'
 const PRIVACY_EMAIL = 'ciandrini.gabriele@gmail.com'
+const CLIENT_ROOT = '/area-clienti/'
 
 const images = {
   hero: '/media/gabriele-home-strada-blu-finale-crop2.webp',
   homeHero: '/media/gabriele-home-strada-blu-finale-crop2.webp',
-  studio1: '/media/studio1.jpg',
-  studio2: '/media/studio2.jpg',
   studio3: '/media/studio3.jpg',
   studio4: '/media/studio4.jpg',
   method: '/media/gabriele-landing-editorial-v1.webp',
@@ -93,9 +96,9 @@ const storyMilestones = [
 ]
 
 const method = [
-  { word: 'Respira', text: 'Gestisci paura, confusione e dialogo interno. Ritrova lucidità prima di decidere.', color: '#cbff45' },
-  { word: 'Immagina', text: 'Definisci valori, visione, obiettivo e identità professionale. Dai un nome alla tua direzione.', color: '#ff735c' },
-  { word: 'Agisci', text: 'Trasforma la visione in priorità, tempi, risorse e azioni concrete. Senza buttarti nel vuoto.', color: '#b6a7ff' },
+  { word: 'Respira', text: 'Impara a gestire il tuo stato emotivo, senza lasciare che paura, ansia, rabbia o impulso decidano al posto tuo.', color: '#cbff45' },
+  { word: 'Immagina', text: 'Fai riemergere desideri, sogni e ambizioni che la quotidianità ha messo da parte e immagina una vita lavorativa diversa.', color: '#ff735c' },
+  { word: 'Agisci', text: 'Smetti di rimandare e trasforma quello che desideri in scelte e passi concreti.', color: '#b6a7ff' },
 ]
 
 const articles = [
@@ -113,7 +116,7 @@ const normalizePath = (value) => {
   return path === '/' ? path : `${path.replace(/\/+$/, '')}/`
 }
 
-function usePageMeta({ title, description, type = 'website', date, image = '/media/career-bridge-og.png' }) {
+function usePageMeta({ title, description, type = 'website', date, image = '/media/gabriele-social-preview-v2.jpg' }) {
   useEffect(() => {
     const canonicalUrl = `https://gabrieleciandrini.com${normalizePath(window.location.pathname)}`
     document.title = title
@@ -156,7 +159,8 @@ function SiteHeader() {
         <a href={BOOK_URL}>Il libro</a>
         <a href="/about-2/">Chi sono</a>
         <a href="/articoli/">Articoli</a>
-        <a className="navCta" href={WHATSAPP}>Parliamone <ArrowRight size={16} /></a>
+        <a className="navPrivate" href={CLIENT_ROOT}><ShieldCheck size={15} /> Area clienti</a>
+        <a className="navCta" href="/cambia-direzione/">Prima sessione gratuita <ArrowRight size={16} /></a>
       </nav>
       <button className="menuButton" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Chiudi menu' : 'Apri menu'}>
         {menuOpen ? <X /> : <Menu />}
@@ -169,7 +173,7 @@ function SiteFooter() {
   return (
     <footer>
       <div><a className="brand footerBrand" href="/"><span className="brandDot" /> Gabriele <strong>Ciandrini</strong></a><p>Coach per il cambiamento professionale<br />ad Ancona e online.</p></div>
-      <div className="footerLinks"><a href="/#percorso">Il percorso</a><a href="/metodo-respira-immagina-agisci/">Metodo</a><a href="/about-2/">Chi sono</a><a href="/articoli/">Articoli</a><a href="/cambia-direzione/">Workbook gratuito</a><a href="/ruota-della-vita/">Ruota della Vita</a></div>
+      <div className="footerLinks"><a href="/#percorso">Il percorso</a><a href="/metodo-respira-immagina-agisci/">Metodo</a><a href="/about-2/">Chi sono</a><a href="/articoli/">Articoli</a><a href={CLIENT_ROOT}>Area clienti</a><a href="/cambia-direzione/">Guida gratuita</a><a href="/ruota-della-vita/">Ruota della Vita</a></div>
       <div className="footerLinks"><a href={WHATSAPP}>WhatsApp</a><a href="https://www.facebook.com/coachgabrieleciandrini">Facebook</a><a href="/contatti/">Contatti</a><a href={PRIVACY_URL}>Privacy Policy</a><a href={COOKIE_URL}>Cookie Policy</a></div>
       <p className="copyright">© {new Date().getFullYear()} Gabriele Ciandrini · P. IVA 02815060423</p>
     </footer>
@@ -210,17 +214,19 @@ function LegalPage({ type }) {
               <span className="legalNumber">02</span>
               <h2>Dati trattati</h2>
               <h3>Dati inviati tramite i moduli</h3>
-              <p>Il modulo di contatto raccoglie nome e cognome, indirizzo e-mail e contenuto del messaggio. Il workbook online raccoglie nome, indirizzo e-mail, le risposte inserite nelle 34 domande e dati di provenienza della visita, come gli eventuali parametri della campagna social.</p>
+          <p>Il modulo di contatto raccoglie nome e cognome, indirizzo e-mail e contenuto del messaggio. La guida online raccoglie nome, indirizzo e-mail, le risposte inserite nelle 6 domande e dati di provenienza della visita, come gli eventuali parametri della campagna social.</p>
               <h3>Dati tecnici di navigazione</h3>
               <p>I sistemi che rendono disponibile il sito possono trattare indirizzo IP, data e ora della richiesta, indirizzo richiesto, tipo di browser, dispositivo ed eventuali informazioni necessarie alla sicurezza e al corretto funzionamento del servizio.</p>
-              <div className="legalNotice"><strong>Proteggi anche tu i tuoi dati.</strong><p>I moduli e il workbook servono a fotografare la situazione professionale e richiedere informazioni sul percorso. Ti chiediamo di non inserire dati sanitari, diagnosi o altre informazioni particolarmente delicate.</p></div>
+              <h3>Area clienti riservata</h3>
+              <p>Quando viene attivato un accesso personale, vengono trattati indirizzo e-mail, nome, data dell’ultimo accesso, stato del percorso, risposte inserite negli esercizi e informazioni sull’apertura o sul completamento dei materiali assegnati. Le credenziali sono gestite dal servizio di autenticazione e la password non è visibile a Gabriele.</p>
+          <div className="legalNotice"><strong>Proteggi anche tu i tuoi dati.</strong><p>I moduli e la guida servono a fotografare la situazione professionale e preparare l’eventuale sessione di orientamento. Ti chiediamo di non inserire dati sanitari, diagnosi o altre informazioni particolarmente delicate.</p></div>
             </section>
 
             <section>
               <span className="legalNumber">03</span>
               <h2>Finalità e basi giuridiche</h2>
               <ul>
-                <li><strong>Rispondere alle richieste e consegnare le risorse:</strong> i dati dei moduli e del workbook vengono usati per preparare e inviare il riepilogo personale delle risposte, consentire a Gabriele di leggerlo e gestire l’eventuale richiesta di confronto. La base giuridica è l’esecuzione di misure precontrattuali o di un servizio richiesto dall’interessato, ai sensi dell’art. 6, par. 1, lett. b del GDPR.</li>
+            <li><strong>Rispondere alle richieste e consegnare le risorse:</strong> i dati dei moduli e della guida vengono usati per preparare e inviare il riepilogo personale delle risposte, consentire a Gabriele di leggerlo e gestire l’eventuale richiesta di una sessione di orientamento. La base giuridica è l’esecuzione di misure precontrattuali o di un servizio richiesto dall’interessato, ai sensi dell’art. 6, par. 1, lett. b del GDPR.</li>
                 <li><strong>Funzionamento e sicurezza:</strong> i dati tecnici vengono trattati per erogare il sito, prevenire abusi e risolvere problemi. La base giuridica è il legittimo interesse del titolare, ai sensi dell’art. 6, par. 1, lett. f del GDPR.</li>
                 <li><strong>Obblighi e tutela dei diritti:</strong> alcuni dati possono essere conservati quando necessario per adempiere a obblighi di legge o accertare, esercitare o difendere un diritto.</li>
               </ul>
@@ -230,7 +236,7 @@ function LegalPage({ type }) {
             <section>
               <span className="legalNumber">04</span>
               <h2>Conferimento e conservazione</h2>
-              <p>Fornire i dati nei moduli è facoltativo, ma senza i campi richiesti non è possibile rispondere o consegnare la risorsa. La bozza del workbook resta nel browser del visitatore fino all’invio o alla cancellazione manuale. Le risposte inviate vengono conservate per il tempo necessario a gestire il contatto e, di regola, non oltre 12 mesi. Possono essere conservate più a lungo quando nasce un rapporto professionale, quando lo richiede la legge o quando è necessario tutelare un diritto.</p>
+          <p>Fornire i dati nei moduli è facoltativo, ma senza i campi richiesti non è possibile rispondere o consegnare la risorsa. La bozza della guida resta nel browser del visitatore fino all’invio o alla cancellazione manuale. Le risposte inviate vengono conservate per il tempo necessario a gestire il contatto e, di regola, non oltre 12 mesi. I dati dell’area clienti sono conservati per la durata del percorso e successivamente per il tempo necessario a gestire il rapporto professionale o tutelare un diritto; l’accesso può essere revocato da Gabriele. Possono essere conservati più a lungo quando lo richiede la legge.</p>
             </section>
 
             <section>
@@ -240,7 +246,7 @@ function LegalPage({ type }) {
               <ul>
                 <li><strong>Vercel Inc.</strong>, per l’hosting e la distribuzione del sito. Consulta la <a href="https://vercel.com/legal/privacy-notice">Privacy Notice di Vercel</a>.</li>
                 <li><strong>Supabase Inc.</strong>, per la banca dati che riceve le richieste inviate dal modulo. Consulta la <a href="https://supabase.com/privacy">Privacy Policy di Supabase</a>.</li>
-                <li><strong>Resend Inc.</strong>, per l’invio del riepilogo del workbook via e-mail. Consulta la <a href="https://resend.com/legal/privacy-policy">Privacy Policy di Resend</a>.</li>
+            <li><strong>Resend Inc.</strong>, per l’invio del riepilogo della guida via e-mail. Consulta la <a href="https://resend.com/legal/privacy-policy">Privacy Policy di Resend</a>.</li>
               </ul>
               <p>I dati non vengono venduti. Possono essere comunicati ad autorità o consulenti soltanto nei casi previsti dalla legge o necessari alla tutela di un diritto.</p>
             </section>
@@ -280,9 +286,9 @@ function LegalPage({ type }) {
               <div className="cookieTable" role="table" aria-label="Strumenti tecnici utilizzati">
                 <div className="cookieRow cookieHead" role="row"><span role="columnheader">Strumento</span><span role="columnheader">Finalità</span><span role="columnheader">Durata</span></div>
                 <div className="cookieRow" role="row"><span role="cell"><strong>ria-intro-seen</strong><small>sessionStorage, prima parte</small></span><span role="cell">Ricorda che l’animazione iniziale è già stata mostrata nella scheda corrente.</span><span role="cell">Fino alla chiusura della sessione del browser.</span></div>
-                <div className="cookieRow" role="row"><span role="cell"><strong>ria-workbook-state-v1</strong><small>localStorage, prima parte</small></span><span role="cell">Salva nel dispositivo la bozza del workbook avviata volontariamente, così può essere ripresa senza perdere le risposte.</span><span role="cell">Fino all’invio, alla scelta “Ricomincia” o alla cancellazione dei dati del sito.</span></div>
+          <div className="cookieRow" role="row"><span role="cell"><strong>ria-workbook-state-v1</strong><small>localStorage, prima parte</small></span><span role="cell">Salva nel dispositivo la bozza della guida avviata volontariamente, così può essere ripresa senza perdere le risposte.</span><span role="cell">Fino all’invio, alla scelta “Ricomincia” o alla cancellazione dei dati del sito.</span></div>
               </div>
-              <p>Questi strumenti sono tecnici e non vengono usati per pubblicità o profilazione. La bozza del workbook resta nel dispositivo e non viene trasmessa finché l’utente non seleziona il pulsante finale di invio.</p>
+          <p>Questi strumenti sono tecnici e non vengono usati per pubblicità o profilazione. La bozza della guida resta nel dispositivo e non viene trasmessa finché l’utente non seleziona il pulsante finale di invio.</p>
             </section>
 
             <section>
@@ -307,7 +313,7 @@ function LegalPage({ type }) {
             <section>
               <span className="legalNumber">06</span>
               <h2>Come gestire i dati nel browser</h2>
-              <p>Puoi cancellare i dati del sito dalle impostazioni del browser. La rimozione di <strong>ria-intro-seen</strong> farà ricomparire l’animazione iniziale; la rimozione di <strong>ria-workbook-state-v1</strong> cancellerà la bozza non ancora inviata.</p>
+          <p>Puoi cancellare i dati del sito dalle impostazioni del browser. La rimozione di <strong>ria-intro-seen</strong> farà ricomparire l’animazione iniziale; la rimozione di <strong>ria-workbook-state-v1</strong> cancellerà la bozza della guida non ancora inviata.</p>
               <p>Per informazioni sul trattamento dei dati personali consulta la <a href={PRIVACY_URL}>Privacy Policy</a>. Per domande puoi scrivere a <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>.</p>
             </section>
           </article>
@@ -320,6 +326,8 @@ function LegalPage({ type }) {
 
 function ContentPage({ item, posts }) {
   const description = seoDescriptionFor(item)
+  const isAnconaCareerPage = item.slug === 'cambiare-lavoro-ancona'
+  const isCareerChangeArticle = item.type === 'post' && /cambiar[ei]-lavoro|cambiamento-professionale/.test(item.slug)
   usePageMeta({ title: seoTitleFor(item), description, type: item.type === 'post' ? 'article' : 'website', date: item.date, image: imageForItem(item) })
   const related = posts.filter((post) => post.id !== item.id).slice(0, 3)
   return (
@@ -335,9 +343,11 @@ function ContentPage({ item, posts }) {
         <div className="contentLayout">
           <article className="wpContent" dangerouslySetInnerHTML={{ __html: optimizedHtmlFor(item) }} />
           <aside className="contentAside">
-            <p>Vuoi applicarlo alla tua situazione?</p>
-            <h2>Facciamo chiarezza insieme.</h2>
-            <a className="primary" href={WHATSAPP}>Incontro gratuito <ArrowRight size={18} /></a>
+            <p>{isAnconaCareerPage ? 'Stai pensando di cambiare lavoro?' : 'Vuoi applicarlo alla tua situazione?'}</p>
+            <h2>{isAnconaCareerPage ? 'Metti a fuoco il tuo primo passo.' : 'Facciamo chiarezza insieme.'}</h2>
+            {isAnconaCareerPage && <p>Partiamo da cosa ti pesa oggi, da cosa vuoi trovare nel prossimo lavoro e da quali alternative puoi esplorare.</p>}
+            <a className="primary" href="/cambia-direzione/">Prima sessione di coaching gratuita <ArrowRight size={18} /></a>
+            {isCareerChangeArticle && <p><a href="/cambiare-lavoro-ancona/">Scopri il percorso per cambiare lavoro ad Ancona</a></p>}
           </aside>
         </div>
         {item.type === 'post' && (
@@ -358,7 +368,7 @@ function ContentPage({ item, posts }) {
 function ArticlesPage({ posts }) {
   usePageMeta({
     title: 'Articoli sul cambiamento professionale | Gabriele Ciandrini',
-    description: 'Idee e strumenti concreti per cambiare lavoro, superare i blocchi e costruire una direzione professionale più coerente.',
+    description: 'Idee e strumenti concreti per chi non si sente più al proprio posto nel lavoro e vuole costruire una vita lavorativa più sua.',
   })
   return (
     <div className="contentPage articlesArchive">
@@ -366,8 +376,8 @@ function ArticlesPage({ posts }) {
       <main>
         <header className="contentHero archiveHero">
           <p className="eyebrow"><span /> Risorse</p>
-          <h1>Idee che diventano <em>direzione.</em></h1>
-          <p>Approfondimenti concreti per comprendere il cambiamento, scegliere con lucidità e trasformare una possibilità in un piano.</p>
+          <h1>Idee per tornare a chiederti <em>che cosa vuoi davvero.</em></h1>
+          <p>Situazioni concrete, domande e primi passi per chi non si riconosce più nel proprio lavoro e vuole cambiare davvero.</p>
         </header>
         <section className="archiveGrid sectionPad">
           {posts.map((post, index) => (
@@ -478,9 +488,9 @@ function BookPage() {
                 <span className="bookMethodNumber">0{index + 1}</span>
                 <div className="methodOrb" style={{ background: item.color }} />
                 <h2>{item.word}</h2>
-                <p>{item.word === 'Respira' && 'Fermati, gestisci il tuo stato emotivo e torna lucido. Prima di una decisione importante devi recuperare centratura.'}
-                  {item.word === 'Immagina' && 'Pensa alla soluzione, visualizza chi vuoi diventare e definisci una direzione. Senza visione il cambiamento resta confuso.'}
-                  {item.word === 'Agisci' && 'Trasforma la direzione in un piano concreto. Costruisci azioni sostenibili, progressive e verificabili.'}</p>
+                <p>{item.word === 'Respira' && 'Impara a gestire quello che senti, senza lasciare che paura, rabbia o impulso decidano al posto tuo.'}
+                  {item.word === 'Immagina' && 'Fai riemergere desideri, sogni e ambizioni che la quotidianità ha messo da parte.'}
+                  {item.word === 'Agisci' && 'Trasforma quello che desideri in scelte e passi concreti, senza dover cambiare tutto domani.'}</p>
               </article>
             ))}
           </div>
@@ -490,8 +500,8 @@ function BookPage() {
           <div className="bookWorkVisual"><img src={images.hero} alt="Gabriele Ciandrini, autore di Respira Immagina Agisci" /></div>
           <div className="bookWorkCopy">
             <div className="sectionNumber">03 / DAL LIBRO AL LAVORO</div>
-            <h2>Il cambiamento personale diventa una direzione professionale.</h2>
-            <p>Cambiare lavoro, cambiare direzione o passare da dipendente a indipendente non significa buttarsi nel vuoto. Significa ritrovare lucidità, costruire una visione e poi agire con metodo.</p>
+            <h2>Quello che desideri può diventare una vita lavorativa più tua.</h2>
+            <p>Cambiare davvero non significa passare semplicemente da un’azienda a un’altra. Significa tornare ad ascoltare ciò che vuoi e cominciare a costruirlo senza buttarti nel vuoto.</p>
             <p>Il libro crea un ponte tra quello che senti, quello che vuoi costruire e quello che puoi fare concretamente.</p>
             <blockquote><Quote size={26} /><p>La storia personale è la radice. Il metodo è la struttura. Il percorso individuale è l’applicazione concreta.</p></blockquote>
           </div>
@@ -539,7 +549,7 @@ function AboutPage() {
 
   usePageMeta({
     title: 'Chi sono | Coach per il cambiamento professionale',
-    description: 'Dall’impresa di famiglia alla fabbrica, dagli autobus al personal training e al coaching: la storia con cui Gabriele Ciandrini aiuta a cambiare lavoro.',
+    description: 'La storia di Gabriele Ciandrini e il lavoro con chi non si sente più al proprio posto e vuole costruire una vita lavorativa più sua.',
   })
 
   useEffect(() => {
@@ -621,7 +631,7 @@ function AboutPage() {
             <div className="sectionNumber light">02 / COSA HO IMPARATO</div>
             <h2>La sicurezza non è il contrario del cambiamento.</h2>
             <p>Può diventarne la base. Un lavoro ponte, una competenza nuova, un tempo protetto o un piano B possono darti lo spazio necessario per scegliere senza paura e senza improvvisare.</p>
-            <p>Per questo non ti dirò di mollare tutto. Ti aiuterò a capire cosa vuoi costruire, cosa devi proteggere e qual è il primo passo sostenibile.</p>
+            <p>Per questo non ti dirò di mollare tutto. Ti aiuterò a gestire quello che senti, far riemergere ciò che desideri e capire qual è il primo passo possibile.</p>
           </div>
         </section>
 
@@ -632,7 +642,7 @@ function AboutPage() {
           <div>
             <div className="sectionNumber">03 / IL LIBRO</div>
             <h2>La storia intera è diventata un metodo.</h2>
-            <p><strong>Respira. Immagina. Agisci.</strong> racconta da dove nasce il mio modo di lavorare: ritrovare lucidità, immaginare una direzione concreta e trasformarla in azioni sostenibili.</p>
+            <p><strong>Respira. Immagina. Agisci.</strong> racconta da dove nasce il mio modo di lavorare: gestire lo stato emotivo, far riemergere desideri e ambizioni e trasformarli in passi concreti.</p>
             <p>Non è una biografia esposta in vetrina. È la prova che una vita professionale può essere riscritta più di una volta.</p>
             <div className="heroActions">
               <a className="primary" href={BOOK_URL}>Scopri il libro <BookOpen size={18} /></a>
@@ -663,7 +673,7 @@ function AboutPage() {
               </button>
             ))}
             <a className="storyWhatsapp" href={whatsappStory}><MessageCircle /> Raccontami dove sei <ArrowRight /></a>
-            <small>Incontro conoscitivo gratuito · ad Ancona oppure online</small>
+            <small>Prima sessione di coaching gratuita · online · 30 minuti</small>
           </div>
         </section>
       </main>
@@ -826,7 +836,7 @@ function App() {
             <span className="introWord introWordTwo"><small>02</small>Immagina.</span>
             <span className="introWord introWordThree"><small>03</small>Agisci.</span>
           </div>
-          <p className="introPromise">Il cambiamento comincia quando scegli una direzione.</p>
+          <p className="introPromise">Il cambiamento comincia quando torni a chiederti che cosa vuoi davvero.</p>
           <div className="introSweep" />
         </div>
       )}
@@ -841,7 +851,8 @@ function App() {
           <a href={BOOK_URL} onClick={() => setMenuOpen(false)}>Il libro</a>
           <a href="/about-2/" onClick={() => setMenuOpen(false)}>Chi sono</a>
           <a href="#risorse" onClick={() => setMenuOpen(false)}>Risorse</a>
-          <a className="navCta" href={WHATSAPP}>Parliamone <ArrowRight size={16} /></a>
+          <a className="navPrivate" href={CLIENT_ROOT}><ShieldCheck size={15} /> Area clienti</a>
+          <a className="navCta" href="/cambia-direzione/">Prima sessione gratuita <ArrowRight size={16} /></a>
         </nav>
         <button className="menuButton" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Chiudi menu' : 'Apri menu'}>
           {menuOpen ? <X /> : <Menu />}
@@ -857,12 +868,12 @@ function App() {
           <div className="cinemaVignette" aria-hidden="true" />
           <div className="heroSignal" aria-hidden="true" />
           <div className="heroCopy">
-            <p className="eyebrow"><span /> Coaching per il cambiamento professionale</p>
-            <h1><span className="heroLine">Il lavoro giusto</span><span className="heroLine">non si trova <em>a caso.</em></span></h1>
-            <p className="heroStatement">Si costruisce con metodo.</p>
-            <p className="lead">Ti aiuto a capire quale direzione professionale ha davvero senso per te e a trasformarla in un piano concreto, sostenibile e coerente con i tuoi valori.</p>
+            <p className="eyebrow"><span /> Per chi vuole cambiare davvero la propria vita lavorativa</p>
+            <h1><span className="heroLine">Non ti senti più</span><span className="heroLine">al tuo posto <em>nel lavoro?</em></span></h1>
+            <p className="heroStatement">Ritrova ciò che desideri davvero.</p>
+            <p className="lead">Ti aiuto a far riemergere desideri, sogni e ambizioni messi da parte e a trasformarli, passo dopo passo, in una vita lavorativa più tua.</p>
             <div className="heroActions">
-              <a className="primary" href={WHATSAPP}>Incontro conoscitivo gratuito <ArrowRight size={18} /></a>
+              <a className="primary" href="/cambia-direzione/">Prima sessione di coaching gratuita <ArrowRight size={18} /></a>
               <a className="ghost" href="#percorso">Scopri il percorso <ArrowDown size={17} /></a>
             </div>
             <div className="heroMeta">
@@ -902,8 +913,8 @@ function App() {
           <div className="painGrid">
             <h2>Il blocco non è una colpa.<br /><em>È qualcosa da comprendere.</em></h2>
             <div>
-              <p>Se continui a rimandare, forse non ti manca il coraggio. Potrebbero mancare informazioni, energia, una competenza, una soglia di sicurezza o un primo passo abbastanza piccolo da verificare.</p>
-              <p>Non partiamo dal giudizio e nemmeno dal nuovo lavoro. Partiamo da una diagnosi precisa: che cosa rende difficile questo passaggio, esattamente?</p>
+              <p>Se continui a rimandare, forse non ti manca il coraggio. Può darsi che la paura di perdere ciò che hai costruito copra quello che desideri davvero.</p>
+              <p>Non partiamo da un curriculum o da un altro posto da trovare. Partiamo da te: che cosa non ti somiglia più e che cosa continua a tornare nei tuoi pensieri?</p>
               <ArrowLink href="/2026/07/29/il-blocco-non-e-una-colpa-cambiare-lavoro/">Scopri le 7 domande che sbloccano la scelta</ArrowLink>
             </div>
           </div>
@@ -935,7 +946,7 @@ function App() {
             </div>
             <div className="singlePathAction">
               <p>Partiamo dalla tua situazione reale, senza formule standard.</p>
-              <a className="primary" href={`${WHATSAPP}?text=${encodeURIComponent('Ciao Gabriele, vorrei capire se il Percorso Direzione è adatto alla mia situazione professionale.')}`}>Prenota l’incontro gratuito <ArrowRight size={18} /></a>
+              <a className="primary" href="/cambia-direzione/">Prima sessione di coaching gratuita <ArrowRight size={18} /></a>
             </div>
           </div>
         </section>
@@ -948,7 +959,7 @@ function App() {
           <div className="methodCopy">
             <div className="sectionNumber light">02 / IL METODO</div>
             <h2>Respira.<br />Immagina.<br /><em>Agisci.</em></h2>
-            <p className="methodIntro">Non è uno slogan e non è un invito a mollare tutto. È un ciclo: crei spazio, dai forma alla direzione e scegli il prossimo passo che puoi verificare.</p>
+            <p className="methodIntro">Prima impari a gestire quello che senti. Poi torni a chiederti che cosa vuoi davvero. Infine cominci a trasformarlo in qualcosa di concreto.</p>
             <div className="methodSteps">
               {method.map((item, index) => (
                 <article key={item.word}>
@@ -971,13 +982,13 @@ function App() {
             <div className="sectionNumber">03 / CHI SONO</div>
             <h2>Non insegno il cambiamento. L’ho attraversato.</h2>
             <p className="bigText">Impresa di famiglia, fabbrica, autobus, personal training, studio privato, coaching: ho cambiato lavoro più volte senza affidare il futuro al caso.</p>
-            <p>Ho usato impieghi stabili come ponti, studiato mentre lavoravo e accettato di ricominciare dal basso. Oggi porto quella stessa concretezza nel percorso di chi vuole cambiare direzione.</p>
+            <p>Ho usato impieghi stabili come ponti, studiato mentre lavoravo e accettato di ricominciare dal basso. Oggi aiuto chi non si sente più al proprio posto e vuole costruire una vita lavorativa più sua.</p>
             <blockquote><Quote size={26} /><p>La mia storia non è il centro del percorso. È la prova che un passaggio può essere preparato.</p></blockquote>
             <ArrowLink href="/about-2/">Leggi la storia delle mie svolte</ArrowLink>
           </div>
         </section>
 
-        <section className="studio" data-reveal="soft">
+        <section className="studio" id="studio" data-reveal="soft">
           <div className="studioCopy">
             <div className="sectionNumber light">04 / DOVE LAVORIAMO</div>
             <h2>Uno spazio per fermarti.<br /><em>E ripartire.</em></h2>
@@ -988,9 +999,23 @@ function App() {
             </div>
             <ArrowLink href="/cambiare-lavoro-ancona/" className="lightLink">Scopri il percorso per cambiare lavoro ad Ancona</ArrowLink>
           </div>
-          <div className="studioGallery">
-            <img src={images.studio1} alt="Studio di coaching ad Ancona" />
-            <img src={images.studio2} alt="Ambiente dello studio di Gabriele Ciandrini" />
+          <div className="studioGallery" role="group" aria-label="Foto dello studio di Ancona">
+            {studioPhotos.map((photo) => (
+              <a href={photo.full} key={photo.number}>
+                <img
+                  src={photo.small}
+                  srcSet={`${photo.small} 720w, ${photo.full} 1440w`}
+                  sizes={photo.number === 5
+                    ? '(max-width: 800px) calc(100vw - 40px), 56vw'
+                    : '(max-width: 520px) calc(100vw - 40px), (max-width: 800px) 47vw, 28vw'}
+                  width={1440}
+                  height={photo.height}
+                  alt={photo.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            ))}
           </div>
         </section>
 
@@ -1036,6 +1061,15 @@ function App() {
           <div className="wheelGraphic"><span>10</span><span>8</span><span>6</span><span>4</span><span>2</span></div>
         </section>
 
+        <section className="compassStart sectionPad" data-reveal="up">
+          <div>
+            <div className="sectionNumber">UN PRIMO PASSO DA FARE DA SOLO</div>
+            <h2>Che cosa conta davvero per te nel lavoro?</h2>
+            <p>La Bussola dei Valori è un percorso guidato per mettere in ordine i tuoi valori e capire quali condizioni vuoi ritrovare nel tuo prossimo lavoro o progetto. Ti servono circa 45–60 minuti e puoi farla in più volte.</p>
+            <ArrowLink href="/bussola-dei-valori/">Scopri la Bussola dei Valori</ArrowLink>
+          </div>
+        </section>
+
         <section className="contact sectionPad" id="contatti" data-reveal="up">
           <div className="contactIntro">
             <p className="eyebrow"><span /> Il prossimo passo</p>
@@ -1059,7 +1093,7 @@ function App() {
 
       <footer>
         <div><a className="brand footerBrand" href="#top"><span className="brandDot" /> Gabriele <strong>Ciandrini</strong></a><p>Coach per il cambiamento professionale<br />ad Ancona e online.</p></div>
-        <div className="footerLinks"><a href="#percorso">Il percorso</a><a href="#metodo">Metodo</a><a href="/about-2/">Chi sono</a><a href="#risorse">Articoli</a><a href="/cambia-direzione/">Workbook gratuito</a></div>
+        <div className="footerLinks"><a href="#percorso">Il percorso</a><a href="#metodo">Metodo</a><a href="/about-2/">Chi sono</a><a href="#risorse">Articoli</a><a href={CLIENT_ROOT}>Area clienti</a><a href="/cambia-direzione/">Guida gratuita</a></div>
         <div className="footerLinks"><a href={WHATSAPP}>WhatsApp</a><a href="https://www.facebook.com/coachgabrieleciandrini">Facebook</a><a href="/contatti/">Contatti</a><a href={PRIVACY_URL}>Privacy Policy</a><a href={COOKIE_URL}>Cookie Policy</a></div>
         <p className="copyright">© {new Date().getFullYear()} Gabriele Ciandrini · P. IVA 02815060423</p>
       </footer>
@@ -1078,8 +1112,10 @@ const isLeadThankYouPage = currentPath === '/grazie-per-il-workbook/'
 const isOnlineWorkbookPage = currentPath === WORKBOOK_PATH
 const isSessionWorkbookPage = currentPath === SESSION_WORKBOOK_PATH
 const isValuesGoalWorkbookPage = currentPath === VALUES_GOAL_PATH
+const isValuesCompassSalesPage = currentPath === '/bussola-dei-valori/'
 const isSocialHubPage = currentPath === '/inizia/'
 const isProposalPage = currentPath === '/proposta-percorso/'
+const isClientAreaPage = currentPath.startsWith(CLIENT_ROOT)
 const root = ReactDOM.createRoot(document.getElementById('root'))
 const renderPage = (page) => root.render(<React.StrictMode>{page}</React.StrictMode>)
 
@@ -1103,10 +1139,16 @@ if (currentPath === '/') {
   renderPage(<SessionWorkbookPage />)
 } else if (isValuesGoalWorkbookPage) {
   renderPage(<ValuesGoalWorkbookPage />)
+} else if (isValuesCompassSalesPage) {
+  renderPage(<ValuesCompassSalesPage />)
 } else if (isSocialHubPage) {
   renderPage(<SocialHubPage />)
 } else if (isProposalPage) {
   renderPage(<ProposalPage />)
+} else if ((import.meta.env.DEV || import.meta.env.VITE_COURSE_PAGE_PREVIEW === 'true') && currentPath === coursePage.path) {
+  renderPage(<CoursePage />)
+} else if (isClientAreaPage) {
+  import('./ClientArea').then(({ ClientAreaPage }) => renderPage(<ClientAreaPage />)).catch(() => renderPage(<NotFoundPage />))
 } else {
   import('./data/wordpress-content.json').then(({ default: importedContent }) => {
     const wordpressContent = [...socialVideoPosts, ...importedContent]

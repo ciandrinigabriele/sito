@@ -32,7 +32,7 @@ const phases = [
       'Esploriamo il ruolo, il settore o l’attività che possono rappresentarti.',
       'Verifichiamo la compatibilità con tempo, famiglia e risorse.',
     ],
-    result: 'Una direzione professionale desiderabile, realistica e sostenibile.',
+    result: 'Una nuova strada che ti somiglia e può funzionare nella tua vita reale.',
   },
   {
     number: '03',
@@ -71,7 +71,7 @@ export function ProposalPage() {
           <div className="proposalHeroContent">
             <p className="proposalEyebrow"><Sparkles size={15} /> Il mio metodo per cambiare lavoro</p>
             <h1>Non devi mollare tutto.<br /><em>Devi costruire il passaggio.</em></h1>
-            <p className="proposalHeroLead">Con Respira. Immagina. Agisci. proteggiamo la tua base attuale, definiamo il lavoro che desideri e prepariamo il ponte per raggiungerlo senza salti nel vuoto.</p>
+            <p className="proposalHeroLead">Con Respira. Immagina. Agisci. impari a gestire il tuo stato emotivo, fai riemergere ciò che desideri davvero e costruisci il passaggio verso una vita lavorativa più tua.</p>
             <div className="proposalHeroActions">
               <a className="proposalPrimary" href={WHATSAPP_URL}>Voglio iniziare <ArrowRight size={19} /></a>
               <a className="proposalSecondary" href="#percorso">Scopri il percorso</a>
@@ -87,8 +87,8 @@ export function ProposalPage() {
           <div className="proposalIntroGrid">
             <article>
               <span className="proposalStep">INCLUSO · GRATUITO</span>
-              <h3>Workbook sullo stato attuale</h3>
-              <p>La prima fotografia della tua situazione professionale: energia, emozioni, valori, vincoli e desideri.</p>
+              <h3>Guida di preparazione</h3>
+              <p>Sei domande essenziali per fotografare il punto di partenza e arrivare preparato alla sessione.</p>
               <Check size={22} />
             </article>
             <article>
@@ -190,7 +190,7 @@ export function ProposalPage() {
             <p className="proposalKicker">La proposta</p>
             <h2>Un investimento per costruire il passaggio con metodo.</h2>
             <ul>
-              <li><Check /> Workbook online sullo stato attuale</li>
+              <li><Check /> Guida personale di preparazione</li>
               <li><Check /> Prima sessione conoscitiva gratuita</li>
               <li><Check /> 3 sessioni individuali da 60–120 minuti</li>
               <li><Check /> Supporto WhatsApp durante il percorso</li>
@@ -200,8 +200,8 @@ export function ProposalPage() {
             <p>Valore delle 3 sessioni</p>
             <del>€ 600</del>
             <span className="proposalPriceLabel">Proposta riservata</span>
-            <strong>€ 450</strong>
-            <small>Risparmi €150 · 25%</small>
+            <strong>€ 497</strong>
+            <small>Risparmi €103 rispetto al valore delle sessioni</small>
             <a className="proposalPrimary proposalPriceCta" href={WHATSAPP_URL}>Voglio iniziare <ArrowRight size={19} /></a>
             <p className="proposalMicrocopy">Scrivimi su WhatsApp: chiariremo insieme ogni dettaglio prima di iniziare.</p>
           </div>
