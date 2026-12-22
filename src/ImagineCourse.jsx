@@ -16,7 +16,7 @@ import { ImagineValues, ValueComparisonSummary } from './ImagineValues'
 import { courseMap, coursePage, coursePagePath, previousPage, nextPage } from './course-map'
 
 const introText = [
-  'Ti do il benvenuto in IMMAGINA. Prima di cominciare, prenditi un momento per te. Se puoi, metti da parte le notifiche e quello che ti distrae. Fai un respiro e concediti qualche minuto tranquillo.',
+  'Ti do il benvenuto in Immagina. Prima di cominciare, prenditi un momento per te. Se puoi, metti da parte le notifiche e quello che ti distrae. Fai un respiro e concediti qualche minuto tranquillo.',
   'Magari ti viene da pensare «Ormai è tardi», «Alla mia età…», «Sì, ma come faccio?». Se succede, lascia quei pensieri in sospeso. Al come e al perché torneremo più avanti.',
   'Adesso pensa al lavoro. C’è qualcosa che hai sempre sognato di fare? O qualcosa che ti piacerebbe vivere nelle tue giornate, anche se finora ti è sembrato fuori portata?',
   'Immagina che Aladino ti passi la sua lampada. Il Genio ti offre tre desideri, tutti legati alla tua vita lavorativa.',
@@ -176,7 +176,7 @@ function PlanningPage({ page, previous, following, data, onSave, compass }) {
         {isGoalControl && !objective && <p>Se vuoi partire dal tuo risultato, puoi <a href={previous.path}>scrivere il tuo obiettivo</a> nella pagina precedente.</p>}
         {isTethers && <SavedAnswer label="Quello che vuoi proteggere" text={data.workProtect} />}
         {page.example && <aside className="imagineVisionExample" aria-label="Esempio"><strong>Un esempio</strong><p>{page.example}</p></aside>}
-        {isResources && <p className="imagineCourseNote">Porterai il risultato e questa lista in AGISCI, dove potrai mettere in agenda le tue azioni.</p>}
+        {isResources && <p className="imagineCourseNote">Porterai il risultato e questa lista in Agisci, dove potrai mettere in agenda le tue azioni.</p>}
       </ImagineForm>
       <CourseFooter previous={previous} />
     </article>

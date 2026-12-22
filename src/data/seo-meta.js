@@ -3,6 +3,18 @@ import { studioPhotos } from './studio-photos.js'
 export const SITE_NAME = 'Gabriele Ciandrini'
 export const SITE_ORIGIN = 'https://gabrieleciandrini.com'
 export const DEFAULT_SOCIAL_IMAGE = '/media/gabriele-social-preview-v2.jpg'
+export const HOME_TITLE = 'Gabriele Ciandrini | Coach per cambiare lavoro ad Ancona e online'
+export const HOME_DESCRIPTION = 'Coaching per il cambiamento professionale ad Ancona e online. Chiarisci cosa desideri dal lavoro e costruisci un percorso concreto verso la tua nuova direzione.'
+
+export const homeFeaturedArticles = [
+  ['Il blocco non è una colpa: cosa ti impedisce di cambiare lavoro', '/2026/07/29/il-blocco-non-e-una-colpa-cambiare-lavoro/', 'Blocchi'],
+  ['Cambiare lavoro senza buttarsi nel vuoto: da dove iniziare', '/2026/07/08/cambiare-lavoro-senza-buttarsi-nel-vuoto/', 'Cambiamento'],
+  ['Quanto ti stanno pagando per non farti realizzare i tuoi sogni?', '/2026/07/20/quanto-ti-stanno-pagando-per-non-farti-realizzare-i-tuoi-sogni/', 'Scelte'],
+  ['Rompere le etichette per liberare il tuo successo', '/2023/10/16/titolo-rompere-le-etichette-per-liberare-il-tuo-successo/', 'Identità'],
+  ['Cambia il tuo dialogo interno per trasformare la tua vita', '/2023/10/09/cambia-il-tuo-dialogo-interno-per-trasformare-la-tua-vita/', 'Consapevolezza'],
+  ['Lavori solo per soldi oppure anche per la passione?', '/2023/09/26/lavori-solo-per-soldi-oppure-anche-per-la-passione-due-approcci-diversi-per-una-vita-significativa/', 'Lavoro'],
+  ['La resilienza: superare le avversità e realizzare ciò che desideri', '/2023/09/25/la-resilienza-la-chiave-per-superare-le-avversita-e-realizzare-cio-che-desideri/', 'Crescita'],
+]
 
 const titleOverrides = {
   '/cambiare-lavoro-ancona/': 'Cambiare lavoro ad Ancona: da dove iniziare',
@@ -78,7 +90,7 @@ const localCareerPageHtml = `
   <h2>Il metodo Respira. Immagina. Agisci.</h2>
   <p><strong>Respira</strong>: impari a gestire il tuo stato emotivo, senza lasciare che paura o impulso decidano al posto tuo. <strong>Immagina</strong>: fai riemergere desideri, sogni e ambizioni messi da parte. <strong>Agisci</strong>: trasformi ciò che desideri in scelte e passi concreti.</p>
   <p>Questo è il cuore del mio lavoro come <strong>coach per il cambiamento professionale ad Ancona</strong>: aiutarti a passare dalla confusione a una scelta concreta, senza formule standard e senza promettere scorciatoie.</p>
-  <p><a href="/metodo-respira-immagina-agisci/">Approfondisci il metodo Respira. Immagina. Agisci.</a></p>
+  <p><a href="/metodo-respira-immagina-agisci/">Approfondisci il metodo Respira. Immagina. Agisci.</a> Se vuoi conoscere come si svolge il percorso, leggi la pagina dedicata al <a href="/coach-cambiamento-professionale-ancona/">coaching professionale ad Ancona</a>.</p>
 </section>
 
 <section>
@@ -142,14 +154,17 @@ const positioningContentOverrides = {
 <section>
   <h2>Respira</h2>
   <p>Impara a gestire il tuo stato emotivo, senza lasciare che paura, ansia, rabbia o impulso decidano al posto tuo. Non significa ignorare quello che provi: significa creare lo spazio necessario per ascoltarlo senza esserne trascinato.</p>
+  <p><a href="/gestione-stato-emotivo/">Approfondisci la gestione dello stato emotivo</a> per affrontare le decisioni lavorative con maggiore lucidità.</p>
 </section>
 <section>
   <h2>Immagina</h2>
   <p>Fai riemergere desideri, sogni e ambizioni che la quotidianità ha messo da parte e comincia a immaginare una vita lavorativa diversa. Non parti da un elenco di mestieri: parti da ciò che ti manca, da ciò che vuoi proteggere e da ciò che continua a chiamarti.</p>
+  <p>Puoi approfondire come riconoscere i tuoi <a href="/valori-4/">valori professionali</a> o iniziare in autonomia con la <a href="/bussola-dei-valori/">Bussola dei Valori</a>.</p>
 </section>
 <section>
   <h2>Agisci</h2>
   <p>Smetti di rimandare e trasforma quello che desideri in scelte e passi concreti. Non devi cambiare tutto domani: devi capire quale azione può avvicinarti alla vita lavorativa che vuoi costruire.</p>
+  <p>Approfondisci come definire i tuoi <a href="/obiettivi/">obiettivi professionali</a> e costruire un <a href="/piano-dazione/">piano d’azione per cambiare lavoro</a>.</p>
 </section>
 <section>
   <h2>Che cosa non è questo percorso</h2>
@@ -223,6 +238,31 @@ const contextualAlt = (item) => {
   return `Immagine di approfondimento: ${cleanMetaText(item.title)}`
 }
 
+const contextualReading = {
+  '/valori-4/': [
+    ['/bussola-dei-valori/', 'Scopri la Bussola dei Valori per mettere in ordine ciò che conta per te nel lavoro.'],
+  ],
+  '/2026/07/29/il-blocco-non-e-una-colpa-cambiare-lavoro/': [
+    ['/limiti-e-risorse/', 'Riconosci limiti, paure e risorse prima di cambiare lavoro.'],
+    ['/2026/06/29/come-capire-se-e-il-momento-di-cambiare-lavoro/', 'Come capire se è il momento di cambiare lavoro.'],
+  ],
+  '/2026/07/08/cambiare-lavoro-senza-buttarsi-nel-vuoto/': [
+    ['/2026/06/29/cambiare-lavoro-con-metodo/', 'Come cambiare lavoro con metodo.'],
+    ['/da-dipendente-a-indipendente/', 'Come preparare il passaggio da dipendente a indipendente.'],
+  ],
+  '/2023/09/26/lavori-solo-per-soldi-oppure-anche-per-la-passione-due-approcci-diversi-per-una-vita-significativa/': [
+    ['/lavoro-insoddisfatto-anche-dopo-il-successo/', 'Perché il successo può lasciare comunque insoddisfatti nel lavoro.'],
+    ['/lavoro-insoddisfazione-benessere/', 'Il rapporto tra insoddisfazione lavorativa e benessere.'],
+  ],
+  '/2023/09/25/la-resilienza-la-chiave-per-superare-le-avversita-e-realizzare-cio-che-desideri/': [
+    ['/2022/01/13/ostacoli/', 'Affrontare gli ostacoli del cambiamento professionale.'],
+    ['/2023/09/23/il-trio-vincente-pazienza-tempo-e-perseveranza/', 'Pazienza, tempo e perseveranza mentre costruisci una nuova direzione.'],
+  ],
+  '/piano-dazione/': [
+    ['/2022/01/13/sogni-obiettivi/', 'Dai sogni agli obiettivi: trasforma il desiderio in un piano.'],
+  ],
+}
+
 export const optimizedHtmlFor = (item) => {
   let html = videoHtmlFor(item.path) + (positioningContentOverrides[item.path] || (item.path === '/cambiare-lavoro-ancona/' ? localCareerPageHtml : (item.html || '')))
   if (item.path === '/contatti/') {
@@ -249,6 +289,10 @@ export const optimizedHtmlFor = (item) => {
   }
   if (item.path === '/coach-cambiamento-professionale-ancona/' && !html.includes('href="/cambiare-lavoro-ancona/"')) {
     html += '<p>Se stai valutando un nuovo ruolo, un\u2019attività indipendente o una transizione graduale, approfondisci <a href="/cambiare-lavoro-ancona/">come preparare un cambiamento lavorativo ad Ancona</a>.</p>'
+  }
+  const reading = (contextualReading[item.path] || []).filter(([href]) => !html.includes(`href="${href}"`) && !html.includes(`href="${SITE_ORIGIN}${href}"`))
+  if (reading.length) {
+    html += `<section><h2>Per approfondire</h2><ul>${reading.map(([href, label]) => `<li><a href="${href}">${label}</a></li>`).join('')}</ul></section>`
   }
   html = html
     .replaceAll('/wp-content/uploads/2021/01/ruota-della-vita-per-facebook.pdf', '/downloads/ruota-della-vita-gabriele-ciandrini.pdf')

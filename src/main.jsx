@@ -17,7 +17,7 @@ import { ValuesCompassSalesPage } from './ValuesCompassSalesPage'
 import { WORKBOOK_PATH } from './workbookQuestions'
 import { SESSION_WORKBOOK_PATH } from './sessionWorkbookData'
 import { VALUES_GOAL_PATH } from './valuesGoalData'
-import { imageForItem, optimizedHtmlFor, pageHeadingFor, seoDescriptionFor, seoTitleFor } from './data/seo-meta'
+import { HOME_DESCRIPTION, HOME_TITLE, homeFeaturedArticles, imageForItem, optimizedHtmlFor, pageHeadingFor, seoDescriptionFor, seoTitleFor } from './data/seo-meta'
 import { studioPhotos } from './data/studio-photos'
 import './styles.css'
 import { socialVideoPosts, videoForPath } from './data/social-videos'
@@ -99,16 +99,6 @@ const method = [
   { word: 'Respira', text: 'Impara a gestire il tuo stato emotivo, senza lasciare che paura, ansia, rabbia o impulso decidano al posto tuo.', color: '#cbff45' },
   { word: 'Immagina', text: 'Fai riemergere desideri, sogni e ambizioni che la quotidianità ha messo da parte e immagina una vita lavorativa diversa.', color: '#ff735c' },
   { word: 'Agisci', text: 'Smetti di rimandare e trasforma quello che desideri in scelte e passi concreti.', color: '#b6a7ff' },
-]
-
-const articles = [
-  ['Il blocco non è una colpa: cosa ti impedisce di cambiare lavoro', '/2026/07/29/il-blocco-non-e-una-colpa-cambiare-lavoro/', 'Blocchi'],
-  ['Cambiare lavoro senza buttarsi nel vuoto: da dove iniziare', '/2026/07/08/cambiare-lavoro-senza-buttarsi-nel-vuoto/', 'Cambiamento'],
-  ['Quanto ti stanno pagando per non farti realizzare i tuoi sogni?', '/2026/07/20/quanto-ti-stanno-pagando-per-non-farti-realizzare-i-tuoi-sogni/', 'Scelte'],
-  ['Rompere le etichette per liberare il tuo successo', '/2023/10/16/titolo-rompere-le-etichette-per-liberare-il-tuo-successo/', 'Identità'],
-  ['Cambia il tuo dialogo interno per trasformare la tua vita', '/2023/10/09/cambia-il-tuo-dialogo-interno-per-trasformare-la-tua-vita/', 'Consapevolezza'],
-  ['Lavori solo per soldi oppure anche per la passione?', '/2023/09/26/lavori-solo-per-soldi-oppure-anche-per-la-passione-due-approcci-diversi-per-una-vita-significativa/', 'Lavoro'],
-  ['La resilienza: superare le avversità e realizzare ciò che desideri', '/2023/09/25/la-resilienza-la-chiave-per-superare-le-avversita-e-realizzare-cio-che-desideri/', 'Crescita'],
 ]
 
 const normalizePath = (value) => {
@@ -684,6 +674,7 @@ function AboutPage() {
 }
 
 function App() {
+  usePageMeta({ title: HOME_TITLE, description: HOME_DESCRIPTION })
   const [menuOpen, setMenuOpen] = useState(false)
   const [status, setStatus] = useState('')
   const [sending, setSending] = useState(false)
@@ -998,6 +989,7 @@ function App() {
               <span><MessageCircle /> Online</span>
             </div>
             <ArrowLink href="/cambiare-lavoro-ancona/" className="lightLink">Scopri il percorso per cambiare lavoro ad Ancona</ArrowLink>
+            <ArrowLink href="/coach-cambiamento-professionale-online/" className="lightLink">Scopri il coaching online</ArrowLink>
           </div>
           <div className="studioGallery" role="group" aria-label="Foto dello studio di Ancona">
             {studioPhotos.map((photo) => (
@@ -1039,7 +1031,7 @@ function App() {
             <p>Riflessioni e strumenti pratici su lavoro, identità, paure, obiettivi e cambiamento.</p>
           </div>
           <div className="articleGrid">
-            {articles.map(([title, url, tag], index) => (
+            {homeFeaturedArticles.map(([title, url, tag], index) => (
               <a href={url} className="articleCard" key={title}>
                 <span className="articleIndex">0{index + 1}</span>
                 <span className="tag">{tag}</span>

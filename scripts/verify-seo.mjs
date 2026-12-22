@@ -1,12 +1,14 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { socialVideoPosts } from '../src/data/social-videos.js'
+import { homeFeaturedArticles } from '../src/data/seo-meta.js'
 
 const root = process.cwd()
 const dist = path.join(root, 'dist')
 const inventory = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'wordpress-inventory.json'), 'utf8'))
 const content = JSON.parse(fs.readFileSync(path.join(root, 'src', 'data', 'wordpress-content.json'), 'utf8'))
 const vercelConfig = JSON.parse(fs.readFileSync(path.join(root, 'vercel.json'), 'utf8'))
-const expectedRoutes = new Set(['/', '/articoli/', '/libro-respira-immagina-agisci/', '/about-2/', '/privacy-policy/', '/cookie-policy/', '/cambia-direzione/', '/bussola-dei-valori/', '/inizia/', ...inventory.routes.map((item) => item.route)])
+const expectedRoutes = new Set(['/', '/articoli/', '/libro-respira-immagina-agisci/', '/about-2/', '/privacy-policy/', '/cookie-policy/', '/cambia-direzione/', '/bussola-dei-valori/', '/inizia/', ...inventory.routes.map((item) => item.route), ...socialVideoPosts.map((item) => item.path)])
 const failures = []
 const isProduction = process.env.VERCEL_ENV === 'production'
 
@@ -40,6 +42,10 @@ for (const rawRoute of expectedRoutes) {
 }
 
 const sitemap = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
+const sitemapUrls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => match[1])
+const expectedUrls = new Set([...expectedRoutes].map((route) => `https://gabrieleciandrini.com${normalizeRoute(route)}`))
+if (new Set(sitemapUrls).size !== sitemapUrls.length) failures.push('sitemap.xml: URL duplicati')
+for (const url of sitemapUrls) if (!expectedUrls.has(url)) failures.push(`${url}: URL inatteso nella sitemap`)
 for (const rawRoute of expectedRoutes) {
   const route = normalizeRoute(rawRoute)
   if (!sitemap.includes(`<loc>https://gabrieleciandrini.com${route}</loc>`)) {
@@ -62,6 +68,18 @@ for (const privateRoute of privateRoutes) {
 if (!fs.existsSync(path.join(dist, 'robots.txt'))) failures.push('robots.txt mancante')
 if (!fs.existsSync(path.join(dist, '404.html'))) failures.push('404.html mancante')
 
+const verifyLinks = (source, destinations) => {
+  if (!fs.existsSync(fileFor(source))) return
+  const html = fs.readFileSync(fileFor(source), 'utf8')
+  for (const destination of destinations) {
+    if (!html.includes(`href="${destination}"`) && !html.includes(`href="https://gabrieleciandrini.com${destination}"`)) {
+      failures.push(`${source}: collegamento HTML statico mancante verso ${destination}`)
+    }
+  }
+}
+verifyLinks('/', ['/cambiare-lavoro-ancona/', '/coach-cambiamento-professionale-online/', '/bussola-dei-valori/', ...homeFeaturedArticles.map(([, href]) => href)])
+verifyLinks('/metodo-respira-immagina-agisci/', ['/gestione-stato-emotivo/', '/valori-4/', '/bussola-dei-valori/', '/obiettivi/', '/piano-dazione/'])
+
 const normalizeRedirectPath = (value) => {
   try {
     return decodeURIComponent(value).toLowerCase()
@@ -70,6 +88,16 @@ const normalizeRedirectPath = (value) => {
   }
 }
 const redirectSources = new Set(vercelConfig.redirects.map((item) => normalizeRedirectPath(item.source)))
+const legacySitemap = vercelConfig.redirects.find((item) => item.source === '/sitemap_index.xml')
+if (legacySitemap?.destination !== '/sitemap.xml' || legacySitemap.permanent !== true) failures.push('Redirect permanente della sitemap WordPress mancante')
+for (const redirect of vercelConfig.redirects) {
+  if (!redirect.destination.startsWith('/')) continue
+  if (redirect.source === redirect.destination || redirectSources.has(normalizeRedirectPath(redirect.destination))) {
+    failures.push(`${redirect.source}: destinazione con ulteriore redirect o ciclo`)
+  }
+  const destination = redirect.destination.endsWith('.xml') ? path.join(dist, redirect.destination.slice(1)) : fileFor(redirect.destination)
+  if (!fs.existsSync(destination)) failures.push(`${redirect.source}: destinazione del redirect mancante ${redirect.destination}`)
+}
 for (const item of content) {
   for (const match of item.html.matchAll(/data-permalink="([^"]+)"/g)) {
     const legacyPath = normalizeRedirectPath(match[1])

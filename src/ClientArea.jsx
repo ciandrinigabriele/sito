@@ -379,7 +379,7 @@ function ProtectedArea() {
     update={(value) => updateSection('agisci', value)}
   />
   const showPreviousPlan = ['firstAction', 'resources', 'obstacles', 'commitment', 'date', 'moment', 'deadline'].some((key) => journey.agisci[key])
-  const agisci = <>{mediaView(actionView)}{showPreviousPlan && <details className="caAdminPanel"><summary>Apri gli appunti di AGISCI già salvati</summary>{previousPlan}</details>}</>
+  const agisci = <>{mediaView(actionView)}{showPreviousPlan && <details className="caAdminPanel"><summary>Apri gli appunti di Agisci già salvati</summary>{previousPlan}</details>}</>
   return <Shell profile={profile} section={section} saveState={saveState} onLogout={async () => { await supabase.auth.signOut(); window.location.replace(`${CLIENT_ROOT}accesso/`) }}>{section === 'respira' ? mediaView(<Respira current={current} journey={journey} data={journey.respira} update={(v, immediate) => updateSection("respira", v, immediate)} />) : section === 'agisci' ? agisci : section === 'materiali' ? <Materials /> : section === 'admin' && profile.role === 'admin' ? <Admin /> : mediaView(<Dashboard journey={journey} showCompass={access?.bussola || profile.role === "admin"} resume={resume} />)}</Shell>
 }
 

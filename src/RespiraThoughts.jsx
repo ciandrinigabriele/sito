@@ -6,7 +6,7 @@ import './respira-intro.css'
 
 const reflections = [
   ['Il pensiero che la mette in difficoltà', ['Non sarò capace.', 'E se sbaglio?', 'Perché proprio io?']],
-  ['Il pensiero che la aiuta a prepararsi', ['Wow, un’occasione per crescere!', 'Mi preparo e do il meglio.', 'Se sbaglio, imparo.']],
+  ['Il pensiero che la aiuta a prepararsi', ['È un’occasione per imparare.', 'Mi preparo e do il meglio.', 'Se sbaglio, imparo.']],
 ]
 
 export function RespiraThoughts({ data, onSave, previousHref, previousLabel, nextHref, nextLabel }) {

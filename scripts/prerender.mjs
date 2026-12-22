@@ -8,6 +8,9 @@ import { compassFaq, compassIncluded, compassLead, compassPrice, compassSaleDesc
 import { bookingUrl, meeting } from '../src/lead-meeting.js'
 import {
   DEFAULT_SOCIAL_IMAGE,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  homeFeaturedArticles,
   imageForItem,
   optimizedHtmlFor,
   pageHeadingFor,
@@ -87,6 +90,18 @@ const homeBody = `
       <h2>Non insegno il cambiamento. L’ho attraversato.</h2>
       <p>Impresa di famiglia, fabbrica, autobus, personal training, studio privato, coaching: ho cambiato lavoro più volte senza affidare il futuro al caso.</p>
       <a href="${origin}/about-2/">Leggi la storia delle mie svolte</a>
+    </section>
+    <section>
+      <h2>Uno spazio per fermarti. E ripartire.</h2>
+      <p>Ricevo nel mio studio ad Ancona e lavoro online con persone in tutta Italia. Il primo incontro serve a capire se e come posso aiutarti, senza pressioni.</p>
+      <a href="${origin}/cambiare-lavoro-ancona/">Scopri il percorso per cambiare lavoro ad Ancona</a>
+      <a href="${origin}/coach-cambiamento-professionale-online/">Scopri il coaching online</a>
+    </section>
+    <section>
+      <h2>Idee che non durano cinque minuti.</h2>
+      <p>Riflessioni e strumenti pratici su lavoro, identità, paure, obiettivi e cambiamento.</p>
+      <ul>${homeFeaturedArticles.map(([title, url]) => `<li><a href="${origin}${url}">${escapeHtml(title)}</a></li>`).join('')}</ul>
+      <a href="${origin}/articoli/">Esplora tutti gli articoli</a>
     </section>
     <section>
       <h2>Partiamo da una domanda concreta</h2>
@@ -397,8 +412,8 @@ const render = ({ route, title, description, body, type = 'website', date = null
 
 render({
   route: '/',
-  title: 'Gabriele Ciandrini | Coach per il cambiamento professionale',
-  description: 'Non ti senti più al tuo posto nel lavoro? Ritrova ciò che desideri davvero e costruisci, passo dopo passo, una vita lavorativa più tua.',
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
   body: homeBody,
   extraSchema: {
     '@context': 'https://schema.org',
@@ -640,9 +655,18 @@ for (const item of content) {
 const routes = ['/', '/articoli/', '/libro-respira-immagina-agisci/', '/about-2/', '/privacy-policy/', '/cookie-policy/', '/cambia-direzione/', '/bussola-dei-valori/', '/inizia/', ...content.map((item) => item.path)]
 const uniqueRoutes = [...new Set(routes.map(normalizeRoute))]
 const itemByPath = new Map(content.map((item) => [normalizeRoute(item.path), item]))
+// Ultima revisione effettiva dei contenuti e dei collegamenti editoriali.
+const revisedSeoPages = new Set([
+  '/', '/cambiare-lavoro-ancona/', '/metodo-respira-immagina-agisci/',
+  '/valori-4/', '/piano-dazione/',
+  '/2026/07/29/il-blocco-non-e-una-colpa-cambiare-lavoro/',
+  '/2026/07/08/cambiare-lavoro-senza-buttarsi-nel-vuoto/',
+  '/2023/09/26/lavori-solo-per-soldi-oppure-anche-per-la-passione-due-approcci-diversi-per-una-vita-significativa/',
+  '/2023/09/25/la-resilienza-la-chiave-per-superare-le-avversita-e-realizzare-cio-che-desideri/',
+])
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${uniqueRoutes.map((route) => {
   const item = itemByPath.get(route)
-  const lastmod = videoForPath(route) ? '<lastmod>2026-09-16</lastmod>' : item?.date ? `<lastmod>${item.date.slice(0, 10)}</lastmod>` : ''
+  const lastmod = revisedSeoPages.has(route) ? '<lastmod>2026-12-22</lastmod>' : videoForPath(route) ? '<lastmod>2026-09-16</lastmod>' : item?.date ? `<lastmod>${item.date.slice(0, 10)}</lastmod>` : ''
   return `  <url><loc>${origin}${route}</loc>${lastmod}</url>`
 }).join('\n')}\n</urlset>\n`
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap)

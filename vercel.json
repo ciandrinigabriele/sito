@@ -9,6 +9,51 @@
   ],
   "redirects": [
     {
+      "source": "/sitemap_index.xml",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/about/",
+      "destination": "/about-2/",
+      "permanent": true
+    },
+    {
+      "source": "/fitness-coach/",
+      "destination": "/about-2/fitness-coach/",
+      "permanent": true
+    },
+    {
+      "source": "/2023/09/",
+      "destination": "/articoli/",
+      "permanent": true
+    },
+    {
+      "source": "/2026/06/",
+      "destination": "/articoli/",
+      "permanent": true
+    },
+    {
+      "source": "/2023/10/09/cambia-il-tuo-dialogo-interno-per-trasformare-la-tua-vita/feed/",
+      "destination": "/2023/10/09/cambia-il-tuo-dialogo-interno-per-trasformare-la-tua-vita/",
+      "permanent": true
+    },
+    {
+      "source": "/file_00000000b2d071f4ac8390e4259d7342/",
+      "destination": "/2022/01/13/il-tuo-valore/",
+      "permanent": true
+    },
+    {
+      "source": "/icona-info/",
+      "destination": "/2022/01/13/sogni-obiettivi/",
+      "permanent": true
+    },
+    {
+      "source": "/foto-sito-vision-finita/",
+      "destination": "/about-2/",
+      "permanent": true
+    },
+    {
       "source": "/tag/:path*/",
       "destination": "/articoli/",
       "permanent": true

@@ -101,7 +101,7 @@ export function ImagineWishes({ savedWishes, onSave, nextHref, nextLabel }) {
         <div className="imagineWishesIntro">
           <p className="imagineWishesEyebrow"><Sparkles aria-hidden="true" /> Immagina</p>
           <h1 id="imagine-title">I tre desideri<br />della lampada</h1><CourseMedia />
-          <p>Immagina di trovare la lampada di Aladino. Il Genio ti offre tre desideri, tutti legati alla tua vita lavorativa. Che cosa gli chiederesti?</p>
+          <p>Che cosa chiederesti al Genio?</p>
         </div>
       </header>
 

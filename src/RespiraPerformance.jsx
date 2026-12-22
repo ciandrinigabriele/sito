@@ -43,7 +43,7 @@ export function RespiraPerformance({ saved, onSave, previousHref, previousLabel,
         <p className="respiraPerformanceLead">Sta per salire sul palco. La preparazione è la stessa in entrambe le scene. Cambia quello che si dice un attimo prima di cominciare.</p>
         <section className="respiraPerformanceFormula" aria-labelledby="respira-formula-title">
           <h2 id="respira-formula-title">Il tuo potenziale</h2>
-          <p>Il potenziale è ciò che puoi mettere in campo. La performance è ciò che riesci a esprimere in quel momento. Il tuo dialogo interno può frenarti oppure darti una spinta.</p>
+          <p>Il potenziale è ciò che puoi mettere in campo. La performance è ciò che riesci a esprimere in quel momento. Il tuo dialogo interno può frenarti oppure darti una spinta. I numeri qui sotto sono solo un esempio per capire l’idea, non una misura.</p>
           <p className="respiraPerformanceRule">Performance = Potenziale − Interferenze</p>
           <div className="respiraPerformancePair">
             {performanceExamples.map(({ effect, result, title, phrase, tone }) => (
