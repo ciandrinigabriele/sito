@@ -1,11 +1,16 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { compassAudioTracks, compassVideoSlots } from './compass-media'
 
+// Video già nel sito (public/media). Le variabili VITE_VALUES_VIDEO_n / VITE_VALUES_CAPTIONS_n, se presenti, hanno la precedenza.
+const bundledVideos = {
+  1: { video: '/media/video-bussola-1a.mp4', captions: '/media/video-bussola-1a.it.vtt' },
+}
+
 export function CompassMedia({ stepId, requestAudio }) {
   const track = compassAudioTracks.find((entry) => entry.stepId === stepId)
   const slot = compassVideoSlots[stepId]
-  const video = slot && import.meta.env[`VITE_VALUES_VIDEO_${slot}`]
-  const captions = slot && import.meta.env[`VITE_VALUES_CAPTIONS_${slot}`]
+  const video = slot && (import.meta.env[`VITE_VALUES_VIDEO_${slot}`] || bundledVideos[slot]?.video)
+  const captions = slot && (import.meta.env[`VITE_VALUES_CAPTIONS_${slot}`] || bundledVideos[slot]?.captions)
   const [available, setAvailable] = useState(false)
   const [url, setUrl] = useState('')
   const [busy, setBusy] = useState(false)
