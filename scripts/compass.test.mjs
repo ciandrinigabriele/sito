@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { allValuePairs, comparisonResult, compassPairKey, detailsForValue, editValueChain, migrateCompassDraft, normalize, rankedCompass, reorderValues, summarizeCompass, valueGaps } from '../src/compass/compass-logic.js'
+import { allValuePairs, comparisonResult, compassPairKey, detailsForValue, editValueChain, migrateCompassDraft, normalize, rankedCompass, reorderValues, similarValuePairs, summarizeCompass, valueGaps } from '../src/compass/compass-logic.js'
 import { compassPrice, compassSaleDescription, compassSaleHref } from '../src/compass/compass-sales-copy.js'
 import { compassSteps } from '../src/compass/compass-data.js'
 import { serveClientAudio } from '../api/client-audio.js'
@@ -205,4 +205,15 @@ test('audio: accessi limitati, percorsi arbitrari esclusi e Calma riservata al p
   assert.equal((await audioFixture('calma')).code, 403)
   const calma = await audioFixture('calma', { access: { ria: true } })
   assert.deepEqual(calma.calls.at(-1), ['sign', 'client-audio', 'respira/calma.mp3', 3600])
+})
+
+test('avviso sui valori che si somigliano per le parole usate', () => {
+  const v = (label) => ({ id: normalize(label), label })
+  const values = [v('Sicurezza'), v('Sicurezza e un posto mio'), v('Libertà'), v('Amore e appartenenza'), v('Amicizia e leggerezza')]
+  const pairs = similarValuePairs(values)
+  assert.equal(pairs.length, 1)
+  assert.deepEqual(pairs[0].map(({ label }) => label), ['Sicurezza', 'Sicurezza e un posto mio'])
+  assert.equal(similarValuePairs(values, [compassPairKey('sicurezza', 'sicurezza e un posto mio')]).length, 0)
+  assert.equal(similarValuePairs([v('Serenità e libertà'), v('Stabilità')]).length, 0)
+  assert.equal(similarValuePairs([v('Famiglia'), v('La mia famiglia')]).length, 1)
 })

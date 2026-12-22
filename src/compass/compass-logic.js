@@ -183,6 +183,27 @@ export function comparisonResult(values, comparisons = {}) {
   }
 }
 
+const similarStopwords = new Set(['ed', 'del', 'della', 'dello', 'dei', 'delle', 'gli', 'una', 'uno', 'mio', 'mia', 'miei', 'mie', 'per', 'con', 'che', 'non', 'ho', 'sono', 'essere', 'avere', 'fare', 'poter', 'poter'])
+function similarWords(label) {
+  return new Set(String(label ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('it').split(/[^a-z]+/).filter((word) => word.length > 2 && !similarStopwords.has(word)))
+}
+// Coppie di valori che si somigliano per le parole usate (non per il significato), salvo quelle già valutate.
+export function similarValuePairs(values, seen = []) {
+  const done = new Set(seen)
+  const words = values.map(({ id, label }) => [id, label, similarWords(label)])
+  const pairs = []
+  for (let i = 0; i < words.length; i++) {
+    for (let j = i + 1; j < words.length; j++) {
+      const [idA, labelA, a] = words[i]
+      const [idB, labelB, b] = words[j]
+      if (!a.size || !b.size || done.has(compassPairKey(idA, idB))) continue
+      const shared = [...a].filter((word) => b.has(word)).length
+      if (shared && (shared === a.size || shared === b.size || shared / (a.size + b.size - shared) >= 0.5)) pairs.push([{ id: idA, label: labelA }, { id: idB, label: labelB }])
+    }
+  }
+  return pairs
+}
+
 export function reorderValues(order, from, to) {
   if (![from, to].every((index) => Number.isInteger(index) && index >= 0 && index < order.length) || from === to) return order
   const next = [...order]

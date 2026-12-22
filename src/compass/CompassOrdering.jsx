@@ -1,5 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { allValuePairs, comparisonResult, compassPairKey, reorderValues } from './compass-logic.js'
+import { allValuePairs, comparisonResult, compassPairKey, reorderValues, similarValuePairs } from './compass-logic.js'
 
 const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -315,6 +315,16 @@ export function OrderValues({ values, draft, change }) {
   const result = comparisonResult(values, choices)
   const orderChanged = values.length > 1 && !result.missing && values.some(({ id }, index) => id !== result.order[index])
   const onOrder = (order) => change((old) => ({ ...old, order }))
+  const similar = similarValuePairs(values, draft.similarSeen)[0]
+  const markSeen = (old, [a, b]) => [...(old.similarSeen ?? []), compassPairKey(a.id, b.id)]
+  function keepBoth() {
+    change((old) => ({ ...old, similarSeen: markSeen(old, similar) }))
+    setMessage('Va bene: restano due valori.')
+  }
+  function setAside(value) {
+    change((old) => ({ ...old, order: [...values.map(({ id }) => id).filter((id) => id !== value.id), value.id], similarSeen: markSeen(old, similar) }))
+    setMessage(`${value.label} è in fondo alla lista. Puoi riportarlo su quando vuoi.`)
+  }
 
   return <div className="pvOrder">
     <section className="pvRankGuide" aria-labelledby="pv-rank-guide">
@@ -328,6 +338,14 @@ export function OrderValues({ values, draft, change }) {
     </section>
     <ValueRanking values={values} onOrder={onOrder} announce={setMessage} />
     <p className="pvVisuallyHidden" role="status" aria-live="polite" aria-atomic="true">{message}</p>
+    {similar && <section className="pvValue pvSimilar" aria-labelledby="pv-similar-title">
+      <h3 id="pv-similar-title">«{similar[0].label}» e «{similar[1].label}» si somigliano</h3>
+      <p>Per te sono due cose diverse? Se sono quasi la stessa cosa, puoi mettere da parte uno dei due: resta in fondo alla lista e lo puoi riportare su quando vuoi.</p>
+      <div className="pvButtons">
+        <button type="button" onClick={keepBoth}>Sì, restano due</button>
+        {similar.map((value) => <button key={value.id} type="button" onClick={() => setAside(value)}>Metto da parte «{value.label}»</button>)}
+      </div>
+    </section>}
     <ValueComparisons values={values} choices={choices} result={result} change={change} announce={setMessage}
       apply={(order) => { onOrder(order); setMessage('Ordine dei confronti applicato alla lista.') }} />
     {!!values.length && <p><strong>Questo ordine rappresenta quello che vuoi proteggere nelle tue scelte?</strong></p>}
