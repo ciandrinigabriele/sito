@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { amount, calculateIncome, flatLimit, profitabilityRates } from './agisci-income'
 import { courseImage } from './imagine-course-images'
 
-const money = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
+const money = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' })
 const hours = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
 export const activities = [
   ['professional', 'Consulenza e attività tecniche o professionali · ATECO 69–75', 78],
@@ -13,6 +13,7 @@ export const activities = [
   ['software', 'Servizi di informatica e programmazione · ATECO 62', 67],
   ['support', 'Servizi di supporto alle imprese · ATECO 77–82', 67],
   ['personal', 'Servizi alla persona · ATECO 96', 67],
+  ['repair', 'Riparazione e restauro di beni, mobili e oggetti · ATECO 95', 67],
   ['construction', 'Edilizia e installazione di impianti · ATECO 41–43', 86],
   ['other', 'Servizi non elencati', null],
 ]
@@ -212,7 +213,7 @@ export function AgisciIncome({ data, onSave, track, navigation }) {
             <div className="agisciIncomeGrid">
               {select('pension', 'Contributi previdenziali', pensionOptions, 'Scegli la tua gestione')}
               {values.pension === 'manual' && input('flatContributions', 'Contributi annui stimati (€)')}
-              {select('activity', 'Che servizio offri?', activities.map(([key, label]) => [key, label]), 'Scegli un’attività')}
+              {select('activity', 'Che attività svolgi?', activities.map(([key, label]) => [key, label]), 'Scegli un’attività')}
               {select('flatTax', 'Imposta sostitutiva', [[5, '5% · nuova attività con i requisiti'], [15, '15% · aliquota standard del forfettario']], 'Scegli l’aliquota')}
             </div>
             {activityCoefficient && <p>Coefficiente di redditività per questo gruppo <strong>{activityCoefficient}%</strong>. Verifica che il tuo codice rientri nel gruppo.</p>}

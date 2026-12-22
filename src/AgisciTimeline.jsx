@@ -273,7 +273,7 @@ export function AgisciTimeline({ data, onSave, imagine, track, navigation }) {
               <span>Riprendi quello che hai già e sai fare per il tuo obiettivo.</span>
             </TextField>
             <TextField label="Arrivo · Il tuo obiettivo" value={draft.finish} onChange={(finish) => change(() => ({ finish }))}>
-              <span>Rileggi il risultato che hai definito in Immagina.{imagine.workDeadline?.trim() && ` La scadenza che hai scelto: ${imagine.workDeadline.trim()}.`}</span>
+              <span>Rileggi il risultato che hai definito in Immagina.{imagine.workDeadline?.trim() && ` La scadenza che hai scelto: ${imagine.workDeadline.trim().replace(/[.\s]+$/, '')}.`}</span>
             </TextField>
           </div>
           {hasDifferentObjective && (
@@ -328,6 +328,7 @@ export function AgisciTimeline({ data, onSave, imagine, track, navigation }) {
         <div className="imagineWishesActions">
           <button type="submit" disabled={!dirty || saving}>{saving ? 'Salvataggio…' : 'Salva la timeline'}</button>
           {!dirty && !agendaStep && <a className="imagineWishesContinue" href={navigation.following.path}>{navigation.following.nextLabel}</a>}
+          {!dirty && !agendaStep && !draft.steps.length && <p className="imagineWishesStatus">Non hai ancora aggiunto azioni: puoi andare avanti, ma il piano d’azione partirà vuoto.</p>}
           <p className="imagineWishesStatus" role="status">
             {status === 'error' ? 'Salvataggio non riuscito. Riprova.' : status === 'scheduled' ? 'Azione salvata in agenda.' : status === 'saved' ? 'Timeline salvata.' : dirty && !saving ? 'Modifiche da salvare.' : ''}
           </p>

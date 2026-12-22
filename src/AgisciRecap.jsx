@@ -15,7 +15,7 @@ import { coursePage, valueComparison } from './course-map'
 import { CourseFooter } from './AgisciHybrid'
 
 const pages = Object.fromEntries(imaginePages.map((page) => [page.key, page]))
-const money = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
+const money = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' })
 const decimal = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
 const hasAnswer = (value) => (typeof value === 'string' && value.trim().length > 0) || Number.isFinite(value)
 const hasRows = (rows) => rows.some(([, value]) => hasAnswer(value))

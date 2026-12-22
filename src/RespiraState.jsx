@@ -5,7 +5,7 @@ import './respira-intro.css'
 
 const steps = [
   ['Riconosci', 'Fermati un istante e nota quello che stai provando. Dove lo senti nel corpo?'],
-  ['Interrompi', 'Appoggia una mano sulla pancia e senti come si muove mentre respiri. Lascia uscire l’aria senza fretta, senza forzare.'],
+  ['Interrompi', 'Appoggia una mano sulla pancia e senti come si muove mentre respiri. Fai un’espirazione lenta, un po’ più lunga dell’inspirazione.'],
   ['Attiva', 'Ripensa a un momento in cui hai vissuto lo stato che vorresti adesso. Richiama ciò che vedevi, sentivi o percepivi.'],
   ['Ancora', 'Mentre ritrovi quella sensazione, associala a un gesto semplice da ripetere, come unire pollice e indice.'],
   ['Agisci', 'Scegli un primo passo concreto, per esempio dire la prima frase.'],

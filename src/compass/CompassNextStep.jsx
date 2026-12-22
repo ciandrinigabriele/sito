@@ -11,7 +11,7 @@ const phases = [
 
 export function CompassNextStep({ step, headingRef, hasCourse, paid, previewOffer }) {
   const offer = paid || previewOffer ? 'ria-upgrade' : 'ria'
-  const href = coursePurchaseLink(offer)
+  const href = hasCourse && !previewOffer ? '/area-clienti/respira/' : coursePurchaseLink(offer)
   const action = hasCourse && !previewOffer ? 'Vai alla pagina del percorso' : 'Vai all’acquisto del percorso'
   const compassPrice = coursePrice('bussola')
   const fullPrice = coursePrice('ria')

@@ -171,7 +171,7 @@ export function PersonalValues({ userId, sync = false, accountCompass, continuat
         {index < compassSteps.length - 1 && <button type="button" onClick={next}>{stepId === 'bussola' ? 'Scopri come continuare →' : 'Continua →'}</button>}
         {returnHref && stepId === 'bussola' && <a className="pvReturnLink" href={returnHref}>Torna a «I tuoi valori»</a>}
         {(stepId === 'bussola' || isNextStep) && <button type="button" onClick={() => goTo(compassSteps[0].id)}>Torna all’inizio della Bussola</button>}
-        <details className="pvStepIndex" key={stepId}><summary>Rivedi i passaggi</summary><ol>
+        <details className="pvStepIndex" key={`indice-${stepId}`}><summary>Rivedi i passaggi</summary><ol>
           {compassSteps.map(({ id, title }) => <li key={id}><button type="button" aria-current={id === stepId ? 'step' : undefined} onClick={() => goTo(id)}>
             <strong>{title}</strong><span>{draft.completedSteps.includes(id) ? 'Completato' : draft.visitedSteps.includes(id) ? 'Iniziato' : 'Da fare'}</span>
           </button></li>)}

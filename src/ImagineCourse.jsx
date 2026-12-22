@@ -31,7 +31,7 @@ function Intro({ following, audioSrc }) {
         <h1 id="imagine-intro-title">Prima di immaginare</h1><CourseMedia />
         <p>Prenditi un momento per fare spazio a quello che desideri davvero dal tuo lavoro.</p>
         <details className="imagineVisionRecall imagineIntroTranscript" open={!audioSrc || undefined}>
-          <summary>{audioSrc ? 'Leggi la trascrizione' : 'Testo introduttivo'}</summary>
+          <summary>{audioSrc ? 'Leggi la trascrizione' : 'Leggi il testo'}</summary>
           {introText.map((text) => <p key={text}>{text}</p>)}
         </details>
         <div className="imagineWishesActions">
@@ -234,7 +234,7 @@ function AgisciChoice({ imagine, compass, audioSrc, data, onSave, navigation }) 
         <h1 id="agisci-choice-title">Come vuoi lavorare?</h1><CourseMedia />
         <p>Riparti da quello che hai scritto in Immagina e scegli la strada che vuoi esplorare.</p>
         <details className="imagineVisionRecall imagineIntroTranscript" open={!audioSrc || undefined}>
-          <summary>{audioSrc ? 'Leggi la trascrizione' : 'Testo introduttivo'}</summary>
+          <summary>{audioSrc ? 'Leggi la trascrizione' : 'Leggi il testo'}</summary>
           {agisciChoiceText.map((text) => <p key={text}>{text}</p>)}
         </details>
         <SavedAnswer label="Il tuo obiettivo da Immagina" text={imagineObjective(imagine)} />
@@ -272,7 +272,7 @@ function AgisciIncomeChoice({ track, onSave, navigation }) {
         <div className="agisciForkOptions">
           <section className="agisciForkOption">
             <h2>Regime forfettario</h2>
-            <p>Per un servizio che fatturi a ore. Parti da tariffa, ore fatturabili e settimane di lavoro.</p>
+            <p>Parti da una tariffa a ore, dalle ore che puoi fatturare e dalle settimane di lavoro. Se vendi pezzi finiti, ricava la tariffa dividendo il prezzo per le ore che ti servono a farli.</p>
             <button type="button" className="imagineWishesContinue" onClick={() => choose("forfettario", track.prepPath)}>Apri il forfettario</button>
           </section>
           <section className="agisciForkOption" data-option="ordinario">
@@ -305,7 +305,7 @@ function AgisciEmployee({ data, onSave, imagine, compass, navigation }) {
       <SavedAnswer label="Risorse da trovare" text={imagine.workResourcesNeed} />
       <SavedAnswer label="La risorsa che avevi già scelto" text={legacy[0]} />
       <SavedAnswer label="Le tue condizioni" text={(({ must, refuse, verify }) => [must && `Irrinunciabile: ${must}`, refuse && `Non accetto più: ${refuse}`, verify && `Da verificare: ${verify}`].filter(Boolean).join("\n"))(courseConditions(imagine, compass))} />
-      <SavedAnswer label="Il minimo che hai indicato per la tua base" text={data.capacity?.minimumIncome} />
+      <SavedAnswer label="Il minimo che hai indicato per la tua base" text={/^\d+([.,]\d+)?$/.test(String(data.capacity?.minimumIncome ?? '').trim()) ? `${String(data.capacity.minimumIncome).trim()} € al mese` : data.capacity?.minimumIncome} />
       <SavedAnswer label="Il tuo appunto precedente sul compenso" text={legacy[3]} />
     </ImagineForm><CourseFooter previous={navigation.previous} />
   </article>
@@ -327,12 +327,12 @@ function FirstStepPractice({ entry, respira, roadPath, draft, onChange }) {
         ? <SavedAnswer label={`Lo stato che hai scelto in Respira · ${state.title}`} text={state.pose} />
         : <p><a href="/area-clienti/respira/pratica/">Scegli Calma o Grinta in Respira</a> per ritrovare qui il gesto che hai provato.</p>}
       {thought
-        ? <SavedAnswer label="La frase che hai scritto in Respira" text={thought} />
+        ? <SavedAnswer label="La nuova lettura che hai scelto in Respira" text={thought} />
         : <p><a href="/area-clienti/respira/cambia-cio-che-pensi/">Rivedi «Cambia ciò che pensi»</a> per formulare la frase che vuoi portare con te.</p>}
       <p>
         Mettiti per un momento nella situazione in cui farai il primo passo.{' '}
         {state && 'Richiama lo stato che hai scelto con il gesto che hai provato. '}
-        {thought && 'Ripeti la tua frase. '}
+        {thought && 'Ripeti la tua nuova lettura. '}
         Immagina i primi trenta secondi.
       </p>
       {entry && (

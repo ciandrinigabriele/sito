@@ -4,7 +4,7 @@ import React, { useEffect, useState } from 'react'
 import { amount, calculateOrdinaryEstimate } from './agisci-income'
 import { courseImage } from './imagine-course-images'
 
-const money = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR' })
+const money = new Intl.NumberFormat('it-IT', { style: 'currency', currency: 'EUR', useGrouping: 'always' })
 const format = (value) => value === null ? '—' : money.format(value || 0)
 const expenseFields = [
   ['rent', 'Affitto dei locali'],

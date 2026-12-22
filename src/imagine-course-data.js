@@ -22,7 +22,7 @@ export const imagineObjectivePage = {
     { key: 'workVision', label: 'Come vorresti che fosse il tuo lavoro?', help: 'Descrivilo in positivo. Pensa a ciò che vorresti fare e a come vorresti vivere le tue giornate.', placeholder: 'Nel lavoro che desidero vorrei…' },
     { key: 'workResult', label: 'Quale risultato concreto vuoi ottenere?', help: 'Scegli un risultato preciso che ti avvicini al lavoro che hai appena descritto.', placeholder: 'Voglio ottenere…' },
     { key: 'workMeasure', label: 'Come saprai di averlo raggiunto?', help: 'Indica qualcosa che potrai osservare o verificare quando avrai ottenuto il risultato.', placeholder: 'Me ne accorgerò quando…' },
-    { key: 'workDeadline', label: 'Entro quando vuoi ottenerlo?', help: 'Scegli una data realistica. Ti servirà in Agisci per costruire la tua timeline.', placeholder: 'Entro il…' },
+    { key: 'workDeadline', label: 'Entro quando vuoi ottenerlo?', help: 'Scrivi una data precisa, per esempio 30 settembre 2027. Ti servirà in Agisci per costruire la tua timeline.', placeholder: 'Per esempio: 30 settembre 2027' },
   ],
 }
 
