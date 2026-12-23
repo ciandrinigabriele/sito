@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { Fragment, useEffect, useRef, useState } from 'react'
 import { courseImage } from './imagine-course-images'
 import { saveAccountCompass } from './client-course-access'
 import { compassSteps, compassWelcome, welcomeStepId } from './compass/compass-data'
@@ -167,14 +167,14 @@ export function PersonalValues({ userId, sync = false, accountCompass, continuat
         <h2>Tre cose pratiche</h2>
         <ul>{step.practical.map((line) => <li key={line}>{line}</li>)}</ul>
         <p>{step.closing}</p>
-      </> : <>
+      </> : <Fragment key={stepId}>
         <img className="pvLessonArt" src={courseImage(step.image)} alt={step.alt} />
         <h1 ref={heading} tabIndex={-1}>{step.title}</h1>
         <CompassMedia key={stepId} stepId={stepId} requestAudio={requestAudio} />
         <p className="pvInstructions">{step.instructions}</p>
         {index >= 2 && !values.length && <p>La tua lista è ancora vuota. Puoi aggiungere dei valori tornando ai primi passaggi.</p>}
-        <div key={stepId}>{views[stepId]}</div>
-      </>}
+        <div>{views[stepId]}</div>
+      </Fragment>}
       {validation && <p role="status" className="pvValidation">{validation}</p>}
       <nav aria-label="Passaggi della Bussola">
         {index > 0 && <button type="button" onClick={() => goTo(compassSteps[index - 1].id)}>Indietro</button>}
