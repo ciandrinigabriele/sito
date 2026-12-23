@@ -4,7 +4,7 @@
 .personalValues > header { margin-bottom: 1rem; font-size: .9rem; }
 .pvCard { background: white; border: 1px solid #dbe3da; border-radius: 1.25rem; padding: clamp(1rem, 5vw, 3rem); }
 .pvCard h1 { font-size: clamp(1.8rem, 5vw, 3rem); margin: 1rem 0; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
-.pvLessonArt { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: .85rem; margin-top: 1rem; background: #101f30; }
+.pvLessonArt { display: block; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; border-radius: .85rem; margin-top: 1rem; background: #101f30; }
 .pvPrompt { background: #f4f7ed; border: 1px solid #237252; border-radius: .75rem; padding: 1rem; line-height: 1.55; }
 .pvStep { font-weight: 700; margin: 0 0 .5rem; }
 .pvCard progress, .pvCard video { width: 100%; accent-color: #237252; }
@@ -73,6 +73,7 @@ strong, label, legend, summary, li, input, textarea, select, option, button) { c
 .pvChain, .pvSavedAnswer { white-space: pre-wrap; overflow-wrap: anywhere; }
 .pvValidation { font-weight: 800; border-left: 4px solid #aa512e; padding-left: .65rem; }
 .pvAudio { margin-block: .5rem 1rem; }
+.pvAudioNote { margin: 0 0 .4rem; font-size: .9rem; color: #4a5a50; }
 .pvAudio audio { display: block; width: 100%; }
 .pvScale { display: flex; flex-wrap: wrap; gap: .35rem; }
 .pvScale > label { position: relative; margin-bottom: 0; cursor: pointer; }
@@ -127,7 +128,7 @@ strong, label, legend, summary, li, input, textarea, select, option, button) { c
 .pvNextAction svg { flex: none; }
 .personalValues .pvReturnLink { text-decoration: underline; }
 @media (max-width: 600px) {
-  .pvLessonArt { aspect-ratio: 2 / 1; }
+  .pvLessonArt { aspect-ratio: 3 / 1; }
   .pvCompareChoices { grid-template-columns: minmax(0, 1fr); }
   .pvNextHero, .pvNextPhases { grid-template-columns: minmax(0, 1fr); }
   .pvNextPortrait { height: clamp(210px, 67vw, 310px); }
