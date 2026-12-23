@@ -177,7 +177,7 @@ export function PersonalValues({ userId, sync = false, accountCompass, continuat
       </Fragment>}
       {validation && <p role="status" className="pvValidation">{validation}</p>}
       <nav aria-label="Passaggi della Bussola">
-        {index > 0 && <button type="button" onClick={() => goTo(compassSteps[index - 1].id)}>Indietro</button>}
+        {index >= 0 && <button type="button" onClick={() => goTo(index > 0 ? compassSteps[index - 1].id : welcomeStepId)}>Indietro</button>}
         {index < compassSteps.length - 1 && <button type="button" onClick={next}>{stepId === 'bussola' ? 'Scopri come continuare →' : isWelcome ? 'Inizia dalla prima pagina →' : 'Continua →'}</button>}
         {returnHref && stepId === 'bussola' && <a className="pvReturnLink" href={returnHref}>Torna a «I tuoi valori»</a>}
         {(stepId === 'bussola' || isNextStep) && <button type="button" onClick={() => goTo(welcomeStepId)}>Torna all’inizio della Bussola</button>}
