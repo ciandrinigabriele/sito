@@ -1,4 +1,4 @@
-import { compassSteps, legacyStepIds } from './compass-data.js'
+import { compassSteps, legacyStepIds, welcomeStepId } from './compass-data.js'
 
 export const compassStepIds = compassSteps.map(({ id }) => id)
 export const normalize = (value = '') => String(value ?? '').trim().normalize('NFC').toLocaleLowerCase('it')
@@ -10,13 +10,14 @@ const retiredSteps = new Map([
 
 function activeCompassStep(id) {
   const step = retiredSteps.get(id) ?? id
-  return compassStepIds.includes(step) ? step : undefined
+  return step === welcomeStepId || compassStepIds.includes(step) ? step : undefined
 }
 
 export function migrateCompassDraft(draft) {
   const saved = draft && typeof draft === 'object' ? draft : {}
   const step = Number.isInteger(saved.step) ? saved.step : 0
-  const stepId = activeCompassStep(saved.stepId) ?? activeCompassStep(legacyStepIds[step]) ?? 'importanti'
+  const untouched = !saved.stepId && step === 0 && !saved.entries?.some((entry) => text(entry?.source).trim())
+  const stepId = activeCompassStep(saved.stepId) ?? (untouched ? welcomeStepId : activeCompassStep(legacyStepIds[step]) ?? 'importanti')
   const earlier = saved.stepId ? [] : [...new Set(legacyStepIds.slice(0, Math.max(0, step)))].filter((id) => id !== stepId)
   return {
     ...saved, step, stepId,

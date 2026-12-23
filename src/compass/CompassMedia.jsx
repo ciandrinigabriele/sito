@@ -3,7 +3,9 @@ import { compassAudioTracks, compassVideoSlots } from './compass-media'
 
 // Video già nel sito (public/media). Le variabili VITE_VALUES_VIDEO_n / VITE_VALUES_CAPTIONS_n, se presenti, hanno la precedenza.
 const bundledVideos = {
-  1: { video: '/media/video-bussola-1a.mp4', captions: '/media/video-bussola-1a.it.vtt' },
+  intro: { video: '/media/video-bussola-1a.mp4', captions: '/media/video-bussola-1a.it.vtt' },
+  1: { video: '/media/video-bussola-1b.mp4', captions: '/media/video-bussola-1b.it.vtt' },
+  2: { video: '/media/video-bussola-2.mp4', captions: '/media/video-bussola-2.it.vtt' },
 }
 
 export function CompassMedia({ stepId, requestAudio }) {

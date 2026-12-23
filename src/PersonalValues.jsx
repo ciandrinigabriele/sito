@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { courseImage } from './imagine-course-images'
 import { saveAccountCompass } from './client-course-access'
-import { compassSteps } from './compass/compass-data'
+import { compassSteps, compassWelcome, welcomeStepId } from './compass/compass-data'
 import { detailsForValue, migrateCompassDraft, rankedCompass, summarizeCompass, valueGaps } from './compass/compass-logic'
 import { CompassFinal, FutureWork, ImportantThings, OrderValues, ValueChains, ValueCriteria, ValueGaps, ValuePresence, WorkingValues } from './compass/CompassSteps'
 import { CompassNextStep } from './compass/CompassNextStep'
@@ -95,8 +95,9 @@ export function PersonalValues({ userId, sync = false, accountCompass, continuat
   const pageChanged = useRef(false)
   const [validation, setValidation] = useState('')
   const { stepId, entries, details } = draft
+  const isWelcome = stepId === welcomeStepId
   const index = compassSteps.findIndex(({ id }) => id === stepId)
-  const step = compassSteps[index]
+  const step = isWelcome ? compassWelcome : compassSteps[index]
   const isNextStep = stepId === 'prossimo-passo'
   const values = rankedCompass(draft)
   const gaps = valueGaps(values, details)
@@ -155,9 +156,18 @@ export function PersonalValues({ userId, sync = false, accountCompass, continuat
     <section className="pvCard">
       {status === 'error' && <button className="pvNoPrint" type="button" onClick={retrySave}>Riprova il salvataggio</button>}
       {status === 'conflict' && <button className="pvNoPrint" type="button" onClick={() => window.location.reload()}>Apri l’ultima versione salvata</button>}
-      <p className="pvStep">La Bussola dei Valori · Passaggio {index + 1} di {compassSteps.length}</p>
+      <p className="pvStep">La Bussola dei Valori · {isWelcome ? 'Benvenuto' : `Passaggio ${index + 1} di ${compassSteps.length}`}</p>
       <progress aria-label="Avanzamento" max={compassSteps.length} value={index + 1} />
-      {isNextStep ? <CompassNextStep step={step} headingRef={heading} {...continuation} /> : <>
+      {isNextStep ? <CompassNextStep step={step} headingRef={heading} {...continuation} /> : isWelcome ? <>
+        <h1 ref={heading} tabIndex={-1}>{step.title}</h1>
+        <CompassMedia key={stepId} stepId={stepId} requestAudio={requestAudio} />
+        <p className="pvInstructions">{step.instructions}</p>
+        <h2>Come funziona</h2>
+        <p>{step.howItWorks}</p>
+        <h2>Tre cose pratiche</h2>
+        <ul>{step.practical.map((line) => <li key={line}>{line}</li>)}</ul>
+        <p>{step.closing}</p>
+      </> : <>
         <img className="pvLessonArt" src={courseImage(step.image)} alt={step.alt} />
         <h1 ref={heading} tabIndex={-1}>{step.title}</h1>
         <CompassMedia key={stepId} stepId={stepId} requestAudio={requestAudio} />
@@ -168,10 +178,13 @@ export function PersonalValues({ userId, sync = false, accountCompass, continuat
       {validation && <p role="status" className="pvValidation">{validation}</p>}
       <nav aria-label="Passaggi della Bussola">
         {index > 0 && <button type="button" onClick={() => goTo(compassSteps[index - 1].id)}>Indietro</button>}
-        {index < compassSteps.length - 1 && <button type="button" onClick={next}>{stepId === 'bussola' ? 'Scopri come continuare →' : 'Continua →'}</button>}
+        {index < compassSteps.length - 1 && <button type="button" onClick={next}>{stepId === 'bussola' ? 'Scopri come continuare →' : isWelcome ? 'Inizia dalla prima pagina →' : 'Continua →'}</button>}
         {returnHref && stepId === 'bussola' && <a className="pvReturnLink" href={returnHref}>Torna a «I tuoi valori»</a>}
-        {(stepId === 'bussola' || isNextStep) && <button type="button" onClick={() => goTo(compassSteps[0].id)}>Torna all’inizio della Bussola</button>}
+        {(stepId === 'bussola' || isNextStep) && <button type="button" onClick={() => goTo(welcomeStepId)}>Torna all’inizio della Bussola</button>}
         <details className="pvStepIndex" key={`indice-${stepId}`}><summary>Rivedi i passaggi</summary><ol>
+          <li><button type="button" aria-current={isWelcome ? 'step' : undefined} onClick={() => goTo(welcomeStepId)}>
+            <strong>Benvenuto</strong><span>{draft.completedSteps.includes(welcomeStepId) ? 'Completato' : draft.visitedSteps.includes(welcomeStepId) ? 'Iniziato' : 'Da fare'}</span>
+          </button></li>
           {compassSteps.map(({ id, title }) => <li key={id}><button type="button" aria-current={id === stepId ? 'step' : undefined} onClick={() => goTo(id)}>
             <strong>{title}</strong><span>{draft.completedSteps.includes(id) ? 'Completato' : draft.visitedSteps.includes(id) ? 'Iniziato' : 'Da fare'}</span>
           </button></li>)}

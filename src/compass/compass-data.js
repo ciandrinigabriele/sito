@@ -11,6 +11,22 @@ export const compassSteps = [
   ['prossimo-passo', 'Porta i tuoi valori nel tuo prossimo lavoro', 'Con il mio metodo Respira · Immagina · Agisci ti aiuto a usare i valori che hai individuato per scegliere un obiettivo di lavoro e costruire un piano per raggiungerlo.', 'method-gabriele-cinematic.webp', 'Gabriele Ciandrini.'],
 ].map(([id, title, instructions, image, alt]) => ({ id, title, instructions, image, alt }))
 
+export const welcomeStepId = 'benvenuto'
+
+// Pagina di benvenuto: sta prima dei dieci passaggi e non ha numero. Testi dallo script di Gabriele.
+export const compassWelcome = {
+  id: welcomeStepId,
+  title: 'Benvenuto nella Bussola dei Valori',
+  instructions: 'Se sei qui, probabilmente senti che qualcosa nel tuo lavoro non torna. Prima di chiederti «Che lavoro potrei fare?», c’è un’altra domanda: «Che cosa conta davvero per me?». La Bussola serve a questo: a scoprire i tuoi valori, metterli in ordine e capire quanto spazio hanno oggi nella tua vita e nel tuo lavoro.',
+  howItWorks: 'Sono dieci pagine. Parti dalle cose concrete che hai nella vita. Poi scopri che cosa ti danno: lì trovi i tuoi valori. Li metti in ordine, capisci da che cosa li riconosci, guardi quanto spazio hanno oggi. Poi li porti nel lavoro: in quello che fai oggi e in quello che immagini. Alla fine hai la tua Bussola: un riepilogo da stampare e un’immagine da tenere con te.',
+  practical: [
+    'Le risposte si salvano da sole: puoi fermarti e riprendere quando vuoi.',
+    'Puoi tornare su qualsiasi pagina e cambiare idea.',
+    'Prenditi un’ora tranquilla, anche divisa in due momenti.',
+  ],
+  closing: 'Non ci sono risposte giuste. C’è quello che è vero per te oggi.',
+}
+
 export const legacyStepIds = ['importanti', 'mezzi-fini', 'ordine', 'criteri', 'spazio', 'lavoro-attuale', 'lavoro-attuale', 'lavoro-immaginato', 'bussola']
 
 export const valueSuggestions = ['sicurezza', 'libertà', 'serenità', 'crescita', 'riconoscimento', 'appartenenza', 'amore', 'salute', 'tempo', 'autonomia', 'realizzazione', 'giustizia', 'creatività', 'contributo', 'equilibrio', 'rispetto', 'avventura', 'conoscenza']

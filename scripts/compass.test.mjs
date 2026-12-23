@@ -217,3 +217,11 @@ test('avviso sui valori che si somigliano per le parole usate', () => {
   assert.equal(similarValuePairs([v('Serenità e libertà'), v('Stabilità')]).length, 0)
   assert.equal(similarValuePairs([v('Famiglia'), v('La mia famiglia')]).length, 1)
 })
+
+test('un cliente nuovo parte dal benvenuto, chi ha già scritto riprende dove era', () => {
+  assert.equal(migrateCompassDraft(null).stepId, 'benvenuto')
+  assert.equal(migrateCompassDraft({}).stepId, 'benvenuto')
+  assert.equal(migrateCompassDraft({ stepId: 'benvenuto' }).stepId, 'benvenuto')
+  assert.equal(migrateCompassDraft({ stepId: 'ordine' }).stepId, 'ordine')
+  assert.equal(migrateCompassDraft({ step: 0, entries: [{ source: 'la casa' }] }).stepId, 'importanti')
+})
