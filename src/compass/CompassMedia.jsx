@@ -3,16 +3,16 @@ import { compassAudioTracks, compassVideoSlots } from './compass-media'
 
 // Video già nel sito (public/media). Le variabili VITE_VALUES_VIDEO_n / VITE_VALUES_CAPTIONS_n, se presenti, hanno la precedenza.
 const bundledVideos = {
-  intro: { video: '/media/video-bussola-1a.mp4', captions: '/media/video-bussola-1a.it.vtt' },
-  1: { video: '/media/video-bussola-1b.mp4', captions: '/media/video-bussola-1b.it.vtt' },
-  2: { video: '/media/video-bussola-2.mp4', captions: '/media/video-bussola-2.it.vtt' },
+  intro: { video: '/media/video-bussola-1a.mp4' },
+  1: { video: '/media/video-bussola-1b.mp4' },
+  2: { video: '/media/video-bussola-2.mp4' },
 }
 
 export function CompassMedia({ stepId, requestAudio }) {
   const track = compassAudioTracks.find((entry) => entry.stepId === stepId)
   const slot = compassVideoSlots[stepId]
   const video = slot && (import.meta.env[`VITE_VALUES_VIDEO_${slot}`] || bundledVideos[slot]?.video)
-  const captions = slot && (import.meta.env[`VITE_VALUES_CAPTIONS_${slot}`] || bundledVideos[slot]?.captions)
+  const captions = slot && import.meta.env[`VITE_VALUES_CAPTIONS_${slot}`] // i video montati hanno già i sottotitoli gialli incisi: niente doppioni
   const [available, setAvailable] = useState(false)
   const [url, setUrl] = useState('')
   const [busy, setBusy] = useState(false)
